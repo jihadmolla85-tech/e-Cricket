@@ -44,6 +44,7 @@ button:disabled{opacity:.45}
 <button id="manageBtn" style="position:fixed;top:78px;right:12px;z-index:5;pointer-events:auto;padding:9px 12px;min-width:0">TEAM MANAGER</button>
 <button id="storeBtn" style="position:fixed;top:124px;right:12px;z-index:5;pointer-events:auto;padding:9px 12px;min-width:0">PLAYER STORE</button>
 <button id="careerBtn" style="position:fixed;top:170px;right:12px;z-index:5;pointer-events:auto;padding:9px 12px;min-width:0">MY CAREER</button>
+<button id="clubBtn" style="position:fixed;top:216px;right:12px;z-index:5;pointer-events:auto;padding:9px 12px;min-width:0">CLUBS</button>
 <button id="scorecardBtn" style="position:fixed;top:216px;right:12px;z-index:5;pointer-events:auto;padding:9px 12px;min-width:0">SCORECARD</button>
 <button id="cameraModeBtn" style="position:fixed;top:262px;right:12px;z-index:5;pointer-events:auto;padding:9px 12px;min-width:0">CAM: BROADCAST</button>
 <button id="replayBtn" disabled style="position:fixed;top:308px;right:12px;z-index:5;pointer-events:auto;padding:9px 12px;min-width:0">REPLAY LAST SHOT</button>
@@ -123,6 +124,20 @@ button:disabled{opacity:.45}
   <p id="careerMessage" style="color:#b8ffcf;font-size:12px"></p>
  </div>
 </div>
+<div id="clubs" style="display:none;position:fixed;inset:0;z-index:32;background:#041009f5;overflow:auto;padding:16px;color:white">
+ <div style="max-width:760px;margin:auto;background:#10251c;border:1px solid #d5b45b66;border-radius:18px;padding:18px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div style="color:#b8ffcf;font-weight:900">e CRICKET · COMMUNITY</div><h2 style="margin:5px 0">CLUB ARENA</h2></div><button id="closeClubs">CLOSE</button></div>
+  <p style="font-size:12px;color:#c8d9ce">নিজের Club তৈরি করুন অথবা একটি Club-এ যোগ দিন। Club-এর প্রতিটি খেলোয়াড়কে নিজের My Career profile দিয়ে অংশ নিতে হবে। এই সংস্করণটি device-local prototype; online club service এখনো সংযুক্ত নয়।</p>
+  <div id="clubCareerGate" class="panel" style="margin:12px 0;color:#f0d17a">Club-এ অংশ নিতে আগে My Career Player তৈরি করুন।</div>
+  <div id="clubWorkspace" style="display:none">
+   <div class="panel" style="margin:12px 0"><b>MY CLUB</b><div id="myClubProfile" style="font-size:12px;color:#d7e8dc;margin-top:8px">You have not joined a club.</div><div id="myClubActions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div></div>
+   <div class="panel" style="margin:12px 0"><b>CREATE A CLUB</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px"><label>Club Name<input id="newClubName" maxlength="28" placeholder="Enter club name" style="display:block;width:100%;padding:10px;margin-top:4px;border-radius:8px"></label><label>Club Tag<input id="newClubTag" maxlength="5" placeholder="e.g. ECR" style="display:block;width:100%;padding:10px;margin-top:4px;border-radius:8px;text-transform:uppercase"></label></div><button id="createClubBtn" class="primary" style="margin-top:9px">CREATE CLUB</button></div>
+   <div class="panel" style="margin:12px 0"><b>FIND CLUBS</b><div id="clubDirectory" style="font-size:12px;color:#d7e8dc;margin-top:8px">No clubs available.</div></div>
+   <div class="panel" style="margin:12px 0"><b>e CRICKET CLUB TOURNAMENTS</b><p style="font-size:12px;color:#c8d9ce">Club tournament registration and local preview. Official online fixtures, matchmaking and server-verified results will be added with the online backend.</p><div id="clubTournamentPanel" style="font-size:12px;color:#d7e8dc">Join a club to view eligibility.</div><button id="registerClubTournament" class="primary" style="margin-top:9px">REGISTER CLUB</button></div>
+  </div>
+  <p id="clubMessage" style="font-size:12px;color:#b8ffcf"></p>
+ </div>
+</div>
 <div id="overlay"><div class="dialog">
  <img class="splash-logo" src="e_cricket_logo.png" alt="e Cricket official game logo">
  <h1>e Cricket</h1>
@@ -135,7 +150,46 @@ button:disabled{opacity:.45}
  <button id="start" class="primary">START MATCH</button>
  <p class="small">Practice format: choose 1, 2, 5, 10 or 20 overs · 2 wickets maximum · Touch controls</p>
 </div></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+/* Club Arena — Phase A local prototype. Club fixtures are Career-only. */
+const CLUB_STORAGE_KEY='ecricket_clubs_v1';
+const CLUB_TOURNAMENT_KEY='ecricket_club_tournament_v1';
+function readClubStore(){try{const v=JSON.parse(localStorage.getItem(CLUB_STORAGE_KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function writeClubStore(clubs){localStorage.setItem(CLUB_STORAGE_KEY,JSON.stringify(clubs))}
+function activeCareerClub(){if(!careerData||careerData.retiredAt)return null;return readClubStore().find(c=>Array.isArray(c.members)&&c.members.some(m=>m.slotId===careerData.slotId))||null}
+function careerClubMember(){return careerData?{slotId:careerData.slotId,name:careerData.name,country:careerData.country,role:careerData.role,ovr:Number(careerData.rating)||55}:null}
+function renderClubs(){
+ const gate=$('clubCareerGate'),workspace=$('clubWorkspace'),message=$('clubMessage');
+ if(!careerData||careerData.retiredAt||!careerData.slotId){gate.textContent='Club-এ অংশ নিতে আগে একটি Active My Career Player তৈরি করুন। Retired Career Player যোগ দিতে পারবে না।';workspace.style.display='none';return}
+ gate.textContent='ELIGIBLE CAREER PLAYER · '+careerData.name+' · '+careerData.role+' · OVR '+(careerData.rating||55)+' · '+careerData.country;
+ workspace.style.display='block';
+ const clubs=readClubStore(),mine=activeCareerClub(),profile=$('myClubProfile'),actions=$('myClubActions'),directory=$('clubDirectory'),tournament=$('clubTournamentPanel');
+ actions.innerHTML='';
+ if(mine){
+  profile.innerHTML='';
+  const heading=document.createElement('div');heading.style.cssText='font-size:18px;font-weight:900;color:#f0d17a';heading.textContent=mine.name+' ['+mine.tag+']';
+  const detail=document.createElement('div');detail.style.marginTop='5px';detail.textContent=(mine.description||'e Cricket Club')+' · '+mine.members.length+' member(s) · Owner: '+mine.ownerName;
+  const roster=document.createElement('div');roster.style.marginTop='9px';roster.style.padding='9px';roster.style.background='#071a11';roster.style.borderRadius='8px';
+  mine.members.forEach((m,i)=>{const row=document.createElement('div');row.style.cssText='padding:5px 0;border-bottom:1px solid #ffffff16';row.textContent=(i+1)+'. '+m.name+' · '+m.role+' · OVR '+m.ovr+(m.slotId===mine.ownerSlotId?' · OWNER':'');roster.append(row)});
+  profile.append(heading,detail,roster);
+  const leave=document.createElement('button');leave.textContent=mine.ownerSlotId===careerData.slotId?'DELETE CLUB':'LEAVE CLUB';leave.addEventListener('click',()=>{if(mine.ownerSlotId===careerData.slotId&&mine.members.length>1){message.textContent='Owner হিসেবে Club delete করার আগে অন্য সদস্যকে ownership দিতে হবে।';return}const next=readClubStore().filter(c=>c.id!==mine.id);writeClubStore(next);renderClubs();message.textContent='Club membership updated on this device.'});actions.append(leave);
+ }else{
+  profile.textContent='You have not joined a club. Create a club or join one below.';
+ }
+ directory.innerHTML='';
+ const available=clubs.filter(c=>!c.members.some(m=>m.slotId===careerData.slotId));
+ if(!available.length){directory.textContent='No other clubs available yet. Create the first club.'}
+ available.forEach(c=>{const card=document.createElement('div');card.style.cssText='padding:9px;margin:7px 0;background:#071a11;border:1px solid #ffffff20;border-radius:9px';const title=document.createElement('b');title.textContent=c.name+' ['+c.tag+']';const info=document.createElement('div');info.style.cssText='color:#c8d9ce;margin:4px 0';info.textContent=c.members.length+' members · Owner '+c.ownerName;const join=document.createElement('button');join.textContent='JOIN CLUB';join.disabled=!!mine;join.addEventListener('click',()=>{const all=readClubStore();if(all.some(x=>x.members.some(m=>m.slotId===careerData.slotId))){message.textContent='একটি Career Player এক সময়ে একটি Club-এ যোগ দিতে পারবে।';return}const target=all.find(x=>x.id===c.id);if(!target)return;target.members.push(careerClubMember());writeClubStore(all);renderClubs();message.textContent='Welcome to '+target.name+'!'});card.append(title,info,join);directory.append(card)});
+ const event=(()=>{try{return JSON.parse(localStorage.getItem(CLUB_TOURNAMENT_KEY)||'null')}catch(e){return null}})();
+ if(!mine){tournament.textContent='Tournament registration-এর জন্য আগে একটি Club-এ যোগ দিন।';$('registerClubTournament').disabled=true}
+ else{$('registerClubTournament').disabled=!!(event&&event.clubId===mine.id);tournament.textContent=event&&event.clubId===mine.id?'REGISTERED · '+event.name+' · Local preview status: Awaiting fixtures.':mine.name+' tournament registration-এর জন্য eligible.'}
+}
+$('clubBtn').addEventListener('click',()=>{$('clubs').style.display='block';$('clubMessage').textContent='';renderClubs()});
+$('closeClubs').addEventListener('click',()=>$('clubs').style.display='none');
+$('createClubBtn').addEventListener('click',()=>{if(!careerData||careerData.retiredAt||!careerData.slotId){$('clubMessage').textContent='আগে Active My Career Player তৈরি করুন।';return}if(activeCareerClub()){$('clubMessage').textContent='আপনি ইতোমধ্যে একটি Club-এর সদস্য।';return}const name=$('newClubName').value.trim(),tag=$('newClubTag').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(name.length<3){$('clubMessage').textContent='Club name কমপক্ষে ৩ অক্ষরের হতে হবে।';return}if(tag.length<2||tag.length>5){$('clubMessage').textContent='Club tag ২–৫ অক্ষরের হতে হবে।';return}const clubs=readClubStore();if(clubs.some(c=>c.name.toLowerCase()===name.toLowerCase()||c.tag===tag)){$('clubMessage').textContent='এই Club name বা tag আগে থেকেই আছে।';return}const member=careerClubMember(),club={id:'club-'+Date.now(),name,tag,ownerSlotId:careerData.slotId,ownerName:careerData.name,createdAt:new Date().toISOString(),members:[member],wins:0,losses:0,titles:0};clubs.push(club);writeClubStore(clubs);$('newClubName').value='';$('newClubTag').value='';renderClubs();$('clubMessage').textContent='Club created! '+name+' এখন আপনার Career Player-এর Club.'});
+$('registerClubTournament').addEventListener('click',()=>{const club=activeCareerClub();if(!club){$('clubMessage').textContent='Tournament-এ অংশ নিতে Club-এ যোগ দিন।';return}const event={id:'club-cup-'+Date.now(),name:'e Cricket Club Championship · Local Season 1',clubId:club.id,clubName:club.name,registeredAt:new Date().toISOString(),status:'registered',format:'group-stage-and-knockout'};localStorage.setItem(CLUB_TOURNAMENT_KEY,JSON.stringify(event));renderClubs();$('clubMessage').textContent=club.name+' সফলভাবে local tournament preview-তে register হয়েছে। Online fixture এখনো চালু নয়.'});
+
+</script>
 <script type="module">
 import * as THREE from 'three';
 const root=document.getElementById('game');
