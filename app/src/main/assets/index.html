@@ -613,7 +613,7 @@ const cardCatalog=[
  {id:'i02',name:'MS Dhoni',country:'India',type:'Iconic',role:'Wicketkeeper',rating:90,batting:99,bowling:20,fielding:100,price:460,cap:15,maxRating:108,event:'2011 ICC Cricket World Cup Final vs Sri Lanka · 91* off 79 balls; India won by six wickets'},
  {id:'i03',name:'Marlon Samuels',country:'West Indies',type:'Iconic',role:'Batter',rating:90,batting:99,bowling:50,fielding:87,price:440,cap:15,maxRating:106,event:'2016 ICC World T20 Final vs England · unbeaten 85 off 66 balls'}
 ];
-function getEconomy(){let e;try{e=JSON.parse(localStorage.getItem('wc_economy')||'null')}catch(err){}if(!e||!Array.isArray(e.owned))e={coins:100,points:500,owned:[]};e.coins=Math.max(0,Number(e.coins)||0);e.points=Math.max(0,Number(e.points)||0);if(!e.trainingCards||typeof e.trainingCards!=='object')e.trainingCards={batting:0,bowling:0,fielding:0,fitness:0};['batting','bowling','fielding','fitness'].forEach(k=>e.trainingCards[k]=Math.max(0,Number(e.trainingCards[k])||0));if(!e.skillTrainingCards||typeof e.skillTrainingCards!=='object')e.skillTrainingCards={};return e}
+function getEconomy(){let e;try{e=JSON.parse(localStorage.getItem('wc_economy')||'null')}catch(err){}if(!e||!Array.isArray(e.owned))e={coins:100,points:500,owned:[]};e.coins=Math.max(0,Number(e.coins)||0);e.points=Math.max(0,Number(e.points)||0);if(!e.trainingCards||typeof e.trainingCards!=='object')e.trainingCards={batting:0,bowling:0,fielding:0,fitness:0};['batting','bowling','fielding','fitness'].forEach(k=>e.trainingCards[k]=Math.max(0,Number(e.trainingCards[k])||0));if(!e.skillTrainingCards||typeof e.skillTrainingCards!=='object')e.skillTrainingCards={};const seen=new Set();e.owned=e.owned.filter(o=>o&&typeof o.id==='string'&&cardCatalog.some(c=>c.id===o.id)).map(o=>{let instanceId=typeof o.instanceId==='string'&&o.instanceId?o.instanceId:'';if(!instanceId||seen.has(instanceId))instanceId='pc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9);seen.add(instanceId);return {...o,instanceId,level:Math.max(1,Number(o.level)||1),trainingLevel:Math.max(1,Number(o.trainingLevel)||1),trainingPoints:Math.max(0,Number(o.trainingPoints)||0),gameplaySkills:Array.isArray(o.gameplaySkills)?o.gameplaySkills:[]}});return e}
 let economy=getEconomy(),storeTab='Current';function saveEconomy(){localStorage.setItem('wc_economy',JSON.stringify(economy));updateWallet()}
 function updateWallet(){$('coinBalance').textContent=economy.coins;$('pointBalance').textContent=economy.points;$('ownedCount').textContent=economy.owned.length}
 function renderDuplicateTrade(host){
@@ -639,7 +639,7 @@ function renderDuplicateTrade(host){
   const currentIndices=[];economy.owned.forEach((o,i)=>{if(o.id===group.card.id&&currentIndices.length<3)currentIndices.push(i)});
   if(currentIndices.length<3){$('storeMessage').textContent='পর্যাপ্ত duplicate card নেই; Trade বাতিল হয়েছে।';return}
   const remove=new Set(currentIndices);economy.owned=economy.owned.filter((o,i)=>!remove.has(i));
-  economy.owned.push({id:targetCard.id,level:1,trainingLevel:1,trainingPoints:0,gameplaySkills:[],source:'duplicate-trade',acquiredAt:new Date().toISOString()});
+  economy.owned.push({id:targetCard.id,level:1,trainingLevel:1,trainingPoints:0,gameplaySkills:[],instanceId:'pc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9),source:'duplicate-trade',acquiredAt:new Date().toISOString()});
   saveEconomy();$('storeMessage').textContent='Trade complete: '+group.card.name+' ×3 → '+targetCard.name+' (fresh card).';renderStore();
  });
  panel.append(source,target,preview,btn);host.append(panel);
@@ -777,14 +777,14 @@ function renderTournamentFeatureBox(host){
  const foot=document.createElement('p');foot.style.cssText='font-size:10px;color:#c8d9ce;margin:8px 0 0';foot.textContent='Coin signing price, odds, tournament schedule and live data connection are not configured yet. Daily entitlement is stored on this device only; it is a prototype, not secure online entitlement.';
  panel.append(title,note,date,pool,free,paid,foot);host.append(panel);
 }
-function buyCard(id){const card=cardCatalog.find(c=>c.id===id);if(!card||economy.owned.some(o=>o.id===id))return;const cost=card.price,field=card.type==='Iconic'?'coins':'points';if(economy[field]<cost){$('storeMessage').textContent='পর্যাপ্ত '+(field==='coins'?'Coins':'Game Points')+' নেই। ম্যাচ খেলে আরও অর্জন করুন।';return}economy[field]-=cost;economy.owned.push({id,level:1});saveEconomy();$('storeMessage').textContent=card.name+' card collection-এ যোগ হয়েছে!';renderStore()}
+function buyCard(id){const card=cardCatalog.find(c=>c.id===id);if(!card||economy.owned.some(o=>o.id===id))return;const cost=card.price,field=card.type==='Iconic'?'coins':'points';if(economy[field]<cost){$('storeMessage').textContent='পর্যাপ্ত '+(field==='coins'?'Coins':'Game Points')+' নেই। ম্যাচ খেলে আরও অর্জন করুন।';return}economy[field]-=cost;economy.owned.push({id,level:1,trainingLevel:1,trainingPoints:0,gameplaySkills:[],instanceId:'pc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9),source:'direct-signing',acquiredAt:new Date().toISOString()});saveEconomy();$('storeMessage').textContent=card.name+' card collection-এ যোগ হয়েছে!';renderStore()}
 
 function buyDuplicateCard(id){
  const card=cardCatalog.find(c=>c.id===id);if(!card)return;
  const copies=economy.owned.filter(o=>o.id===id).length;if(copies<1){buyCard(id);return}
  const field=card.type==='Iconic'?'coins':'points',cost=Number(card.price)||0;
  if(economy[field]<cost){$('storeMessage').textContent='পর্যাপ্ত '+(field==='coins'?'Coins':'Game Points')+' নেই।';return}
- if(!confirm(card.name+'-এর আরেকটি '+card.type+' card '+cost+' '+(field==='coins?'Coins':'Game Points')+' দিয়ে সাইন করবেন?'))return;
+ if(!confirm(`${card.name}-এর আরেকটি ${card.type} card ${cost} ${field==='coins'?'Coins':'Game Points'} দিয়ে সাইন করবেন?`))return;
  economy[field]-=cost;
  const instanceId='pc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);
  economy.owned.push({id,level:1,trainingLevel:1,trainingPoints:0,gameplaySkills:[],instanceId,source:'transfer-market-duplicate',acquiredAt:new Date().toISOString()});

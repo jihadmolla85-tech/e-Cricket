@@ -1634,3 +1634,10 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - নতুন duplicate instance-এ Training Level 1, zero TP ও empty skill state থাকে; এটি একই-player/same-type 3-card Trade-এর eligibility তৈরি করে।
 - এটি local device economy; server-side payment/ownership validation বা secure transaction এখনো নেই।
 
+## Player Card Instance Identity & CI Syntax Fix (2026-12-31)
+- Legacy owned cards load-time migration assigns a unique `instanceId` to every owned copy, including duplicates; missing or duplicate IDs are regenerated.
+- Migration normalizes Training Level, Training Points, gameplay skill arrays and store upgrade level without deleting valid owned cards.
+- Direct signings, duplicate signings and 3-for-1 trade rewards create unique instance IDs and initialize fresh training state.
+- Fixed the malformed JavaScript comparison in the duplicate-signing confirmation prompt that caused project validation to fail.
+- This is an identity/migration foundation only; per-instance upgrade/release/replacement UI and server-authoritative ownership remain future work.
+
