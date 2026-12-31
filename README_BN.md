@@ -1581,3 +1581,40 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - এই commit-এ Calm Finisher ও Cover Drive Specialist batting timing calculation-এ যুক্ত; Yorker Control ও Keeper Reflex-এর gameplay effect এখনো কার্যকর নয় এবং UI/catalog-এ পরবর্তী integration-এর জন্য চিহ্নিত।
 - Skill Training Card drop/reward চালু করা হয়নি; inventory zero থেকে শুরু হয়, কারণ drop frequency/reward rules এখনো অনুমোদিত নয়। কোনো card stock না থাকলে unlock disabled থাকে।
 - Ability values/eligibility/slot thresholds প্রাথমিক prototype balance, চূড়ান্ত competitive balance নয়। LocalStorage-ভিত্তিক; online authoritative validation, anti-cheat ও sync নেই।
+
+## Player Card Release, Replacement & Duplicate Trade Rules (2026-12-31)
+
+### ১. সাধারণ Player Card Release
+- ব্যবহারকারী নিজের Collection থেকে কোনো Player Card সাধারণভাবে Release করলে card-এর OVR এবং card type অনুযায়ী Training Points (TP) ও Game Points (GP) দুটোই পাবে।
+- উদাহরণস্বরূপ, OVR 60 card-এর release reward 100 TP এবং OVR 80 card-এর release reward 1,000 TP।
+- OVR 100+ card-এর TP reward card type অনুযায়ী আলাদা হবে। অনুমোদিত উদাহরণ: Legendary card 2,000 TP এবং Iconic card 3,000 TP।
+- Standard, Elite ও Feature card-সহ প্রতিটি card type-এর 100+ OVR reward আলাদা configuration-এ নির্ধারণ করতে হবে; যেসব নির্দিষ্ট পরিমাণ এখনো অনুমোদিত হয়নি সেগুলো অনুমান করে বসানো যাবে না।
+- সাধারণ Release-এ TP-এর পাশাপাশি GP-ও দেওয়া হবে; OVR/type অনুযায়ী GP-এর সুনির্দিষ্ট পরিমাণ এখনো নির্ধারিত নয়।
+- একটি card একবারই Release করা যাবে। Release-এর পর সেটি Collection ও সংশ্লিষ্ট squad reference থেকে সরাতে হবে; একই card থেকে পুনরায় TP/GP নেওয়া যাবে না।
+
+### ২. Player Card Replacement ও Training Point
+- ব্যবহারকারী একটি পুরোনো Player Card-কে নতুন Player Card দিয়ে Replace করতে পারবেন।
+- Replacement-এর ক্ষেত্রে পুরোনো card-এ Training-এর জন্য বাস্তবে বিনিয়োগ করা TP নতুন card-এ স্থানান্তর হবে। উদাহরণ: পুরোনো card-এ 30,000 বা 40,000 TP বিনিয়োগ থাকলে replacement-এর পর নতুন card-এ যথাক্রমে সেই 30,000 বা 40,000 TP গণনা হবে।
+- নতুন card-এর নিজস্ব TP balance থাকলে তা incoming TP-এর সঙ্গে যোগ হবে—তবে replacement-এর পরে নতুন card-এর Training Level পুনর্গণনা করতে হবে।
+- Training Level নির্ধারণের পর পরবর্তী Level-এর প্রয়োজনের অতিরিক্ত TP bank করে রাখা হবে না; অতিরিক্ত অংশ বাতিল হবে।
+- Replacement সম্পন্ন হলে পুরোনো card স্থায়ীভাবে Release/consume হবে। Replacement-এর জন্য সাধারণ Release-এর GP reward দেওয়া হবে না।
+- Replacement-এ card type অনুযায়ী প্রযোজ্য TP entitlement/নিয়ম বজায় রাখতে হবে; একই card থেকে একাধিকবার TP বা GP দাবি করা যাবে না।
+- Training Level আলাদা progression value; Store-এর card purchase/upgrade level-এর সঙ্গে এটি গুলিয়ে ফেলা যাবে না।
+- Training Level 30 বা তার বেশি পর্যন্ত বাড়ানোর পরিকল্পনা অনুমোদিত; Level progression-এর exact TP cost table implementation-এর আগে নির্ধারণ করতে হবে।
+
+### ৩. Duplicate Player Card Trade — Trade 3 Cards
+- একই Player-এর একই card type-এর তিনটি পৃথক owned card থাকলে ব্যবহারকারী সেগুলো Trade করতে পারবেন।
+- বিনিময়ে একই card type-এর অন্য যেকোনো eligible Player-এর একটি নতুন card সাইন করা যাবে। উদাহরণ: একই Player-এর ৩টি Standard card দিয়ে অন্য কোনো Player-এর ১টি Standard card নেওয়া যাবে।
+- Standard, Elite, Feature, Legendary ও Iconic card type-এর মধ্যে cross-type trade করা যাবে না; তিনটি input card-ই একই Player এবং একই card type-এর হতে হবে।
+- Trade-এর আগে eligible same-type Player catalogue থেকে নতুন Player নির্বাচন করতে হবে এবং confirmation screen-এ তিনটি consumed card ও নতুন reward card দেখাতে হবে।
+- Trade সফল হলে পুরোনো তিনটি card স্থায়ীভাবে Collection থেকে সরবে এবং একটি নতুন card যোগ হবে।
+- Trade reward সম্পূর্ণ নতুন অবস্থায় তৈরি হবে: Player-এর Base OVR, Training Level 1 এবং কোনো inherited Training Points, Store upgrade progress বা Skill unlock থাকবে না।
+- Trade-এ GP/Coins/TP অতিরিক্ত দেওয়া হবে না বা কাটা হবে না, যদি না ভবিষ্যতে আলাদা অনুমোদিত fee configuration যোগ করা হয়।
+- একই card instance একাধিক Trade-এ ব্যবহার করা যাবে না; duplicate submission বা retry-তে একাধিক reward দেওয়া ঠেকাতে production implementation server-authoritative ও idempotent হতে হবে।
+
+### ৪. Configuration ও Implementation Status
+- TP/GP reward table card type ও OVR band অনুযায়ী data-driven configuration-এ রাখতে হবে; UI-তে Release confirmation-এর আগে reward preview দেখাতে হবে।
+- 100+ OVR-এর Standard, Elite ও Feature TP-এর সুনির্দিষ্ট পরিমাণ, সাধারণ Release-এর GP reward, সব OVR band-এর সম্পূর্ণ TP table এবং Training Level 1–30+ progression cost এখনো সম্পূর্ণ নির্ধারিত নয়।
+- Release, Replacement ও Trade-এর আগে ownership যাচাই, duplicate-card instance validation, squad reference cleanup এবং transaction rollback প্রয়োজন।
+- এগুলো অনুমোদিত game-design requirements; বর্তমান prototype-এ Player Card Release/Replacement/Trade economy flow বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না। UI ও local economy implementation-এর আগে reward table এবং migration/transaction rules সম্পূর্ণ করতে হবে।
+
