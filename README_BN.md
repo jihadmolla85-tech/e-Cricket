@@ -1437,3 +1437,36 @@
 - নতুন বা কোনো verified performance history নেই এমন খেলোয়াড়ের default category হবে **C**।
 - খেলোয়াড় আবার ম্যাচ খেললে পরবর্তী নির্ধারিত weekly review-তে তার Role অনুযায়ী নতুন performance মূল্যায়ন করে A–E category আপডেট হবে।
 - এই নিয়ম **Insufficient Data** অবস্থার সঙ্গে সামঞ্জস্যপূর্ণ: inactivity নিজে কোনো negative performance হিসেবে গণ্য হবে না।
+
+
+## Monthly ICC Ranking-Based Player Signing Boxes (2026-12-31)
+
+### ১. মোট ৯টি আলাদা Signing Box
+e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Player Rankings অনুসারে নিচের ৯টি আলাদা Player Signing Box থাকবে:
+
+| Format | Batting Signing Box | Bowling Signing Box | All-rounder Signing Box |
+|---|---|---|---|
+| Test | Test Batting | Test Bowling | Test All-rounder |
+| ODI | ODI Batting | ODI Bowling | ODI All-rounder |
+| T20I | T20I Batting | T20I Bowling | T20I All-rounder |
+
+- প্রতিটি box কেবল তার নির্দিষ্ট format ও discipline-এর ICC ranking list ব্যবহার করবে; যেমন Test Bowling box-এ ODI বা T20I ranking দিয়ে খেলোয়াড়ের অবস্থান নির্ধারণ করা যাবে না।
+- ICC-এর প্রকাশিত ranking-এ যে খেলোয়াড়রা থাকবেন, তাদের সংশ্লিষ্ট box-এ অন্তর্ভুক্তির যোগ্যতা থাকবে। e Cricket-এর নিজস্ব squad eligibility, player-card ownership এবং signing rules আলাদাভাবে প্রযোজ্য হবে।
+- Wicketkeeper-এর জন্য ICC-এর আলাদা wicketkeeping ranking box তৈরি করা হবে না; ICC batting ranking-এ থাকা wicketkeeper সংশ্লিষ্ট format-এর Batting Signing Box-এ আসতে পারবেন, তবে e Cricket-এ তার Wicketkeeper role অক্ষুণ্ণ থাকবে।
+
+### ২. মাসিক Ranking Refresh
+- প্রতি মাসে ICC-এর নতুন official ranking প্রকাশিত ও যাচাই হওয়ার পর সংশ্লিষ্ট ৯টি box-এর ranking snapshot আপডেট হবে।
+- প্রতিটি box-এ ranking month/date, format, discipline, player name, ICC rank এবং data source দেখাতে হবে।
+- নতুন snapshot কার্যকর হলে আগের মাসের snapshot history/audit-এর জন্য সংরক্ষণ করতে হবে; পুরোনো ranking-কে নতুন ranking হিসেবে দেখানো যাবে না।
+- কোনো ranking list বা player data যাচাই করা না গেলে অনুমান করে rank/player যোগ করা যাবে না; সর্বশেষ verified snapshot দেখাতে হবে এবং data status স্পষ্ট করতে হবে।
+
+### ৩. Ranking ও Player Rating-এর পার্থক্য
+- ICC ranking হলো বাস্তব ক্রিকেটের performance-based অবস্থান; এটি e Cricket-এর Base OVR, permanent skill, card rarity বা Training Level-এর সমান নয়।
+- ICC rank পরিবর্তনের কারণে player-এর permanent OVR স্বয়ংক্রিয়ভাবে বাড়বে/কমবে না। Ranking-based signing eligibility ও in-game player balance আলাদা সিস্টেমে পরিচালিত হবে।
+- একই player একাধিক format ও discipline-এর ranking-এ থাকলে সে সংশ্লিষ্ট একাধিক Signing Box-এ eligible হতে পারবে; duplicate signing, existing card ownership এবং squad integration-এর নিয়ম signing economy specification-এ নির্ধারণ করতে হবে।
+
+### ৪. Signing Economy ও Implementation Status
+- ৯টি box-এর draw/signing cost, GP/Coins ব্যবহার, free signing, probability/guaranteed rank range, duplicate compensation এবং একাধিক box-এ থাকা একই player-এর duplicate handling এখনো নির্ধারিত নয়; এগুলো আলাদা economy/balance সিদ্ধান্ত হিসেবে অনুমোদনের আগে স্থির করতে হবে।
+- Ranking list-এর eligible player pool এবং signing result server-side যাচাই করতে হবে; client-side পরিবর্তন করে rank বা signing outcome জাল করা যাবে না।
+- Official ICC ranking data ব্যবহারের জন্য নির্ভরযোগ্য data source, update automation এবং প্রয়োজনীয় licensing/terms review করতে হবে।
+- এটি অনুমোদিত design requirement; বর্তমান prototype-এ ৯টি live ICC Ranking Signing Box, monthly ranking feed, draw/signing engine বা server validation বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না।
