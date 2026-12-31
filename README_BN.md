@@ -1572,3 +1572,12 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - কার্ড ব্যবহার হলে inventory কমে এবং সংশ্লিষ্ট জাতীয় দলের squad data localStorage-এ save হয়।
 - Skill Training Cards-এর inventory migration placeholder রাখা হয়েছে; কিন্তু gameplay skill list, eligibility, slot limit ও balance এখনো নির্ধারিত নয় বলে সেগুলো earn/use চালু করা হয়নি।
 - এটি local-device prototype; secure server inventory, anti-cheat validation, online sync এবং পূর্ণ gameplay skill unlock এখনো নেই।
+
+
+## Skill Training Card — Gameplay Ability Foundation (2026-12-31)
+- Player Training screen-এ Skill Training Card-এর catalog, player eligibility, rarity/training-level gate এবং equipped skill slot UI যোগ হয়েছে।
+- Prototype skill catalog: Calm Finisher (timing window +4%), Cover Drive Specialist (শুধু cover shot contact fit +6%), Yorker Control (eligibility/catalog entry; delivery-physics hook এখনো pending), Keeper Reflex (eligibility/catalog entry; catch-resolution hook এখনো pending)।
+- Skill slot সীমা: Current/Standard player Level 3 থেকে ১টি; Legendary/Feature Level 3 থেকে ১টি ও Level 5 থেকে ২টি; Iconic Level 3/5/8-এ যথাক্রমে ১/২/৩টি। Ability unlock-এ matching Skill Training Card ১টি consume হয়।
+- এই commit-এ Calm Finisher ও Cover Drive Specialist batting timing calculation-এ যুক্ত; Yorker Control ও Keeper Reflex-এর gameplay effect এখনো কার্যকর নয় এবং UI/catalog-এ পরবর্তী integration-এর জন্য চিহ্নিত।
+- Skill Training Card drop/reward চালু করা হয়নি; inventory zero থেকে শুরু হয়, কারণ drop frequency/reward rules এখনো অনুমোদিত নয়। কোনো card stock না থাকলে unlock disabled থাকে।
+- Ability values/eligibility/slot thresholds প্রাথমিক prototype balance, চূড়ান্ত competitive balance নয়। LocalStorage-ভিত্তিক; online authoritative validation, anti-cheat ও sync নেই।
