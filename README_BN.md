@@ -1429,3 +1429,11 @@
 - বাস্তব performance feed পাওয়া না গেলে বা যাচাই করা না গেলে fabricated update করা যাবে না; সর্বশেষ verified category বা Insufficient Data state দেখাতে হবে।
 - Online mode-এ weekly category ও performance feed server-authoritative হবে; client নিজে category বা modifier নির্ধারণ/পরিবর্তন করতে পারবে না।
 - এটি অনুমোদিত game design/specification; বর্তমান build-এ live cricket data feed, weekly scheduler, role-based scoring engine বা gameplay modifier সম্পূর্ণ বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না। Implementation-এর আগে verified data provider/source, update schedule/timezone, sample-size rules, thresholds, weights এবং modifier tuning নির্ধারণ করতে হবে।
+
+
+### ৭. খেলায় অংশগ্রহণ না করলে স্বাভাবিক Category
+- কোনো খেলোয়াড় সংশ্লিষ্ট weekly review period-এ বাস্তব ম্যাচ না খেললে বা তার মূল্যায়নের মতো পর্যাপ্ত নতুন performance data না থাকলে তাকে খারাপ ফর্ম ধরে D/E দেওয়া যাবে না।
+- এমন খেলোয়াড়ের জন্য স্বাভাবিক/Neutral category হিসেবে **C** থাকবে। পূর্বে যাচাইকৃত category B থাকলে এবং সেটি এখনো প্রযোজ্য weekly data window-এর মধ্যে থাকলে B ধরে রাখা যেতে পারে; তবে inactivity-এর কারণে স্বয়ংক্রিয়ভাবে B দেওয়া হবে না।
+- নতুন বা কোনো verified performance history নেই এমন খেলোয়াড়ের default category হবে **C**।
+- খেলোয়াড় আবার ম্যাচ খেললে পরবর্তী নির্ধারিত weekly review-তে তার Role অনুযায়ী নতুন performance মূল্যায়ন করে A–E category আপডেট হবে।
+- এই নিয়ম **Insufficient Data** অবস্থার সঙ্গে সামঞ্জস্যপূর্ণ: inactivity নিজে কোনো negative performance হিসেবে গণ্য হবে না।
