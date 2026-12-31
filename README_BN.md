@@ -1324,3 +1324,38 @@
 - Main match animation loop এখন helper-এর displacement ও next vertical velocity ব্যবহার করে; trajectory capture, bounce, replay এবং fielding resolver-এর পরবর্তী flow অপরিবর্তিত।
 - Automated tests-এ স্বাভাবিক frame displacement, gravity update, oversized frame clamp এবং malformed input যাচাই যোগ হয়েছে।
 - Android SDK/Gradle build ও real-device পরীক্ষা এখনও করা হয়নি।
+
+
+## Player Cards — Weekly Events, Seasonal Boxes & Currency Economy (2026-12-31)
+
+### Player Card শ্রেণিবিন্যাস
+- **Current Player:** Standard Player, Elite Player এবং Feature Player।
+- **Historic Player:** Iconic এবং Legendary Player।
+- Feature Player হলো সাপ্তাহিক বিশেষ/পারফরম্যান্সভিত্তিক কার্ডের শ্রেণি; প্রতি সপ্তাহে একটি **Players of the Week** Box থাকবে, যেখানে ওই সপ্তাহের সেরা পারফরম্যান্স করা খেলোয়াড়রা থাকবে।
+- Historic Player-এর জন্য প্রতি সিজনে আলাদা **Legendary Player Box** এবং **Iconic Player Box** থাকবে।
+
+### Box Draw ও Currency
+- **Standard Player Box:** Game Points (GP) দিয়ে Draw।
+- **Legendary Player Box:** Game Points (GP) দিয়ে Draw; এটি সিজনভিত্তিক বক্স।
+- **Feature Player Box / Players of the Week:** Coins দিয়ে Draw।
+- **Iconic Player Box:** Coins দিয়ে Draw; এটি সিজনভিত্তিক বক্স।
+- Feature Player Box এবং Iconic Player Box—প্রতিটিতে প্রতি সপ্তাহে একটি করে Free Draw entitlement থাকবে। সংশ্লিষ্ট Weekly Event-এর নির্ধারিত অগ্রগতি/চ্যালেঞ্জ সম্পন্ন করে এই Free Draw আনলক করতে হবে। Free Draw, Coins দিয়ে করা অতিরিক্ত Draw থেকে আলাদা থাকবে।
+- প্রতি সপ্তাহে নতুন Players of the Week নির্বাচন/বক্স রিফ্রেশ হবে। Iconic ও Legendary বক্স সিজনভিত্তিকভাবে রিফ্রেশ হবে।
+
+### Weekly Events ও Reward
+- প্রতি সপ্তাহে ঠিক দুটি Event থাকবে:
+  1. **Player vs Player (PvP / Online):** অন্য খেলোয়াড়ের বিরুদ্ধে ম্যাচ।
+  2. **Offline Challenge:** AI-এর বিরুদ্ধে ম্যাচ/চ্যালেঞ্জ; নেটওয়ার্ক সংযোগ ছাড়াই খেলার উপযোগী করে তৈরি করতে হবে।
+- **Game Points (GP):** প্রতিটি ম্যাচ শেষে ম্যাচের ফল যাই হোক, অংশগ্রহণের জন্য GP reward দেওয়া হবে; পারফরম্যান্স/ফল অনুযায়ী অতিরিক্ত GP দেওয়া যেতে পারে। নির্দিষ্ট পরিমাণ ও reward formula পরবর্তী balancing-এ নির্ধারণ করতে হবে।
+- **Coins:** কেবল Weekly Event-এর নির্দিষ্ট ম্যাচ বা challenge objective সম্পন্ন করে অর্জন করা যাবে; সাধারণ প্রতিটি ম্যাচ শেষে স্বয়ংক্রিয় Coin reward নয়।
+- Event reward ও Free Draw eligibility server-authoritative online mode-এ যাচাই করতে হবে; offline event-এর progress নিরাপদে সংরক্ষণ ও online sync-এর সময় duplicate reward প্রতিরোধ করতে হবে।
+
+### Draw Transparency ও Economy Safeguards
+- Draw-এর আগে সংশ্লিষ্ট Box-এর সম্ভাব্য Player Card এবং প্রতিটি rarity/card tier-এর probability স্পষ্টভাবে দেখাতে হবে।
+- Free Draw entitlement ও GP/Coin balance আলাদা ledger-এ track করতে হবে; একই entitlement একাধিকবার claim করা যাবে না।
+- Duplicate Player Card হলে কী compensation দেওয়া হবে, এবং GP/Coin reward-এর সুনির্দিষ্ট পরিমাণ, draw cost, probability ও event objective এখনো চূড়ান্তভাবে নির্ধারিত নয়—implementation-এর আগে balancing/design decision প্রয়োজন।
+- নতুন account-এর প্রাথমিক 500 GP ও 100 Coins সংক্রান্ত আগের prototype নিয়ম বহাল থাকবে, যতক্ষণ না economy balancing-এ পরিবর্তন করা হয়।
+
+### Implementation Status
+- **এটি অনুমোদিত game design/specification; বর্তমান build-এ সম্পূর্ণ বাস্তবায়িত feature নয়।** বিদ্যমান Player Card Store prototype-এর Current/Legendary/Iconic tabs, direct purchase এবং match reward flow-কে এই Box Draw, weekly event, seasonal rotation ও currency rules অনুযায়ী পরবর্তী ধাপে রূপান্তর করতে হবে।
+- Player Card hierarchy ও draw economy বাস্তবায়নের সময় পুরোনো card catalogue, player-specific base/max rating, collection, squad integration এবং save compatibility বজায় রাখতে হবে।
