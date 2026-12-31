@@ -1562,3 +1562,13 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - CLUBS ও SCORECARD-এর overlapping position ঠিক করা হয়েছে; প্রতিটি control এখন পৃথক vertical slot ব্যবহার করে।
 - 520px বা কম viewport height-এ compact spacing ও button sizing চালু হয়, যাতে landscape mobile screen-এ controls কম জায়গা নেয়।
 - এটি navigation layout fix; gameplay বা match-state logic পরিবর্তন করা হয়নি।
+
+
+## Player Training Card inventory — 2026-12-31
+- Economy save-এ backward-compatible `trainingCards` inventory যোগ হয়েছে: Batting, Bowling, Fielding, Fitness; পুরোনো save থাকলে শূন্য quantity দিয়ে migrate হয়।
+- প্রতিটি সম্পন্ন practice match-এর reward-এর সঙ্গে চার ধরনের Training Card-এর যেকোনো একটি Randomভাবে ১টি যোগ হয়; reward hint-এ কার্ডের ধরন দেখানো হয়।
+- Player Store > TRAINING-এ card quantity, squad player selection এবং card type selection দেখা যায়।
+- Training Card প্রয়োগে Game Points লাগে না: Batting/Bowling/Fielding +2 এবং OVR +1; Fitness +10, সর্বোচ্চ ১০০। Player-specific max rating অতিক্রম করে না।
+- কার্ড ব্যবহার হলে inventory কমে এবং সংশ্লিষ্ট জাতীয় দলের squad data localStorage-এ save হয়।
+- Skill Training Cards-এর inventory migration placeholder রাখা হয়েছে; কিন্তু gameplay skill list, eligibility, slot limit ও balance এখনো নির্ধারিত নয় বলে সেগুলো earn/use চালু করা হয়নি।
+- এটি local-device prototype; secure server inventory, anti-cheat validation, online sync এবং পূর্ণ gameplay skill unlock এখনো নেই।
