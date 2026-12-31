@@ -1359,3 +1359,29 @@
 ### Implementation Status
 - **এটি অনুমোদিত game design/specification; বর্তমান build-এ সম্পূর্ণ বাস্তবায়িত feature নয়।** বিদ্যমান Player Card Store prototype-এর Current/Legendary/Iconic tabs, direct purchase এবং match reward flow-কে এই Box Draw, weekly event, seasonal rotation ও currency rules অনুযায়ী পরবর্তী ধাপে রূপান্তর করতে হবে।
 - Player Card hierarchy ও draw economy বাস্তবায়নের সময় পুরোনো card catalogue, player-specific base/max rating, collection, squad integration এবং save compatibility বজায় রাখতে হবে।
+
+
+## Player Training Cards — Match Rewards, Level Progression & Skill Unlocks (2026-12-31)
+
+### ১. Player Training Cards
+- ম্যাচ খেলার পর reward হিসেবে Player Training Card অর্জন করা যাবে।
+- এই Training Card ব্যবহার করে নিজের Player Card/দলের player-কে train করা যাবে এবং তার Training Level বাড়ানো যাবে।
+- Training Level বাড়ানোর মাধ্যমে নির্ধারিত সীমার মধ্যে player-এর rating/skill উন্নত হবে।
+- Training Card-এর reward frequency, card tier, training XP/cost এবং সর্বোচ্চ Training Level পরবর্তী economy balancing-এ নির্ধারণ করতে হবে।
+
+### ২. Skill Training Cards
+- Player Training Card থেকে আলাদা **Skill Training Card** থাকবে।
+- Skill Training Card ব্যবহার করে কোনো player-এর জন্য নতুন gameplay skill/ability unlock করা যাবে।
+- Skill unlock সীমিত থাকবে: প্রত্যেক player সব skill পাবে না; player role, card category/rarity, level বা নির্দিষ্ট eligibility অনুযায়ী সীমা প্রয়োগ করতে হবে।
+- একই skill একাধিকবার unlock করা যাবে না, যদি না ভবিষ্যতে সেটির upgrade tier আলাদাভাবে নির্ধারণ করা হয়।
+- Skill-এর তালিকা, rarity, unlock probability, eligibility, slot limit এবং duplicate compensation এখনো নির্ধারিত নয়; implementation-এর আগে এগুলো game-balance specification-এ স্থির করতে হবে।
+
+### ৩. Economy & Fairness Rules
+- Training Cards এবং Skill Training Cards হলো Player Card Draw currency (GP/Coins) থেকে আলাদা progression rewards; এগুলোকে সরাসরি GP/Coins হিসেবে গণ্য করা যাবে না।
+- ম্যাচ-পরবর্তী reward-এ Training Card পাওয়ার নিয়ম ও পরিমাণ স্পষ্টভাবে UI-তে দেখাতে হবে।
+- Skill Training Card-এর সীমিত ব্যবহার ও skill eligibility Draw/claim করার আগেই জানাতে হবে।
+- Online mode-এ card inventory, training level এবং skill unlock server-side validate করতে হবে; offline progress sync করার সময় duplicate reward বা inventory desync ঠেকাতে হবে।
+
+### ৪. Implementation Status
+- এটি অনুমোদিত design requirement; বর্তমান prototype-এ Training Card inventory, Skill Training Card inventory, training-level progression এবং সীমিত skill unlock system সম্পূর্ণ বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না।
+- পরবর্তী implementation-এ বিদ্যমান Player Card collection, Training Centre, player rating caps, career/team save compatibility এবং GP/Coins economy অক্ষত রেখে এই progression layer যুক্ত করতে হবে।
