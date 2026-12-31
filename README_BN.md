@@ -1618,3 +1618,12 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - Release, Replacement ও Trade-এর আগে ownership যাচাই, duplicate-card instance validation, squad reference cleanup এবং transaction rollback প্রয়োজন।
 - এগুলো অনুমোদিত game-design requirements; বর্তমান prototype-এ Player Card Release/Replacement/Trade economy flow বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না। UI ও local economy implementation-এর আগে reward table এবং migration/transaction rules সম্পূর্ণ করতে হবে।
 
+## Duplicate Player Card Trade — Local UI Prototype (2026-12-31)
+- Player Card Store-এ **TRADE 3 CARDS** tab যোগ হয়েছে।
+- Collection-এ একই Player-এর একই Card Type-এর অন্তত ৩টি পৃথক owned entry থাকলে eligible source group দেখায়; অন্য type-এর বা অন্য Player-এর card দিয়ে trade করা যায় না।
+- একই Card Type-এর অন্য Player নির্বাচন করে confirmation-এর পর source card-এর ৩টি entry সরিয়ে একটি fresh reward card যোগ হয়।
+- নতুন card Base OVR, Training Level 1, zero Training Points, no inherited upgrade/skill state দিয়ে তৈরি হয়; কোনো TP/GP/Coins reward বা fee যোগ/কাটা হয় না।
+- Trade-এর আগে ও commit-এর সময় local collection revalidation করা হয়; cancel করলে inventory অপরিবর্তিত থাকে।
+- বর্তমান catalogue/box flow duplicate card acquisition সমর্থন করে না এবং owned-card purchase duplicate-blocking রয়েছে; তাই সাধারণ অবস্থায় Trade tab eligible group না দেখাতে পারে। Duplicate acquisition rules/boxes চালু হলে এই UI ব্যবহারযোগ্য হবে।
+- এটি localStorage prototype; server-authoritative ownership validation, transaction locking, idempotency, rollback এবং online sync এখনো নেই। বাস্তব Release/Replacement flow ও TP/GP reward tables এখনো pending; অনির্ধারিত reward values ব্যবহার করা হয়নি।
+
