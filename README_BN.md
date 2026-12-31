@@ -1538,3 +1538,12 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - ম্যাচের scorecard ও player performance data যাচাই না করা গেলে fabricated feature selection করা যাবে না; সর্বশেষ verified event data বা স্পষ্ট unavailable state দেখাতে হবে।
 - Online mode-এ daily free entitlement, Coin balance, signing result এবং inventory delivery server-authoritative ও duplicate-request-safe হতে হবে। Offline mode-এ একই entitlement বারবার দাবি করা ঠেকাতে secure sync rules প্রয়োজন।
 - এটি অনুমোদিত design requirement; বর্তমান prototype-এ live tournament detection, daily match feed, rotating Feature Box, daily free signing entitlement বা Coin signing flow বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না।
+
+
+### ৬. Local Prototype Progress — Daily Tournament Feature Box
+- Player Card Store-এ **LIVE TOURNAMENT** tab এবং Daily Feature Box preview যুক্ত হয়েছে।
+- বর্তমান local prototype-এ sample player pool থেকে Random Free Signing করা যায়; একই local calendar day-তে দ্বিতীয়বার Free Signing বন্ধ থাকে।
+- ইতোমধ্যে Collection-এ থাকা sample card draw pool থেকে বাদ দেওয়া হয়, যাতে এই prototype flow-তে duplicate card না আসে।
+- Signing reward Player Card Collection-এ যোগ হয় এবং local economy save-এর সঙ্গে সংরক্ষিত থাকে।
+- এটি কেবল device-local prototype: sample pool live tournament scorecard বা real-time performance feed থেকে তৈরি নয়; tournament schedule/detection, official match-data integration, published odds, Coin signing price/flow, server-side daily entitlement এবং online anti-abuse validation এখনো বাস্তবায়িত হয়নি।
+- Coin signing price ও odds অনুমোদিত না হওয়া পর্যন্ত অতিরিক্ত Coin Signing button disabled থাকবে; কোনো অনির্ধারিত মূল্য বা probability অনুমান করে বসানো হবে না।
