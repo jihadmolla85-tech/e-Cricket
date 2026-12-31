@@ -1627,3 +1627,10 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - বর্তমান catalogue/box flow duplicate card acquisition সমর্থন করে না এবং owned-card purchase duplicate-blocking রয়েছে; তাই সাধারণ অবস্থায় Trade tab eligible group না দেখাতে পারে। Duplicate acquisition rules/boxes চালু হলে এই UI ব্যবহারযোগ্য হবে।
 - এটি localStorage prototype; server-authoritative ownership validation, transaction locking, idempotency, rollback এবং online sync এখনো নেই। বাস্তব Release/Replacement flow ও TP/GP reward tables এখনো pending; অনির্ধারিত reward values ব্যবহার করা হয়নি।
 
+## Duplicate Card Acquisition — Transfer Market (2026-12-31)
+- Transfer Market এখন owned card-ও দেখায় এবং প্রতিটি Player Card-এর owned copy count প্রকাশ করে।
+- আগে থেকে card থাকলে **SIGN DUPLICATE** action দেখায়; একই player ও একই card type-এর আরেকটি পৃথক card instance কেনা যায়।
+- Duplicate signing-এর মূল্য বিদ্যমান catalogue price-ই (Iconic হলে Coins, অন্য card type হলে Game Points); প্রতিটি copy-র জন্য আলাদা charge হয়। এটি prototype implementation choice, ভবিষ্যৎ economy balancing-এ পরিবর্তনযোগ্য।
+- নতুন duplicate instance-এ Training Level 1, zero TP ও empty skill state থাকে; এটি একই-player/same-type 3-card Trade-এর eligibility তৈরি করে।
+- এটি local device economy; server-side payment/ownership validation বা secure transaction এখনো নেই।
+

@@ -651,10 +651,8 @@ function renderStore(){updateWallet();const host=$('storeCards');host.innerHTML=
  })}
 
 function renderMarket(host){
- const available=cardCatalog.filter(c=>!economy.owned.some(o=>o.id===c.id));
- if(!available.length){host.textContent='সব উপলব্ধ খেলোয়াড় আপনার Collection-এ আছে।';return}
- const intro=document.createElement('p');intro.style.cssText='grid-column:1/-1;color:#c8d9ce;font-size:12px;margin:0';intro.textContent='Transfer Market: বাস্তব ক্রিকেটারদের কার্ড সাইন করুন। Current ও Legendary-এর জন্য Game Points, Iconic-এর জন্য Coins লাগবে।';host.append(intro);
- available.forEach(card=>{const el=document.createElement('div');el.style.cssText='background:#173629;border:1px solid #d5b45b55;border-radius:13px;padding:13px';const tag=document.createElement('b');tag.style.cssText='color:#e8ca79;font-size:11px';tag.textContent='TRANSFER LIST · '+card.type.toUpperCase();const name=document.createElement('h3');name.style.margin='7px 0';name.textContent=card.name;const info=document.createElement('div');info.style.cssText='font-size:12px;color:#d3e1d7';info.textContent=card.country+' · '+card.role+' · OVR '+card.rating;const price=document.createElement('p');price.style.cssText='color:#f2d58b;font-size:12px';price.textContent=card.price+' '+(card.type==='Iconic'?'Coins':'Game Points');const btn=document.createElement('button');btn.style.width='100%';btn.textContent='SIGN PLAYER';btn.addEventListener('click',()=>buyCard(card.id));el.append(tag,name,info,price,btn);host.append(el)})
+ const intro=document.createElement('p');intro.style.cssText='grid-column:1/-1;color:#c8d9ce;font-size:12px;margin:0';intro.textContent='Transfer Market: নতুন Player Card এবং duplicate copy সাইন করা যাবে। Current/Legendary-এর জন্য Game Points, Iconic-এর জন্য Coins লাগবে। Duplicate copy একই card type ও player identity বজায় রাখে; Trade 3 Cards-এর জন্য একই player-এর তিনটি copy সংগ্রহ করুন।';host.append(intro);
+ cardCatalog.forEach(card=>{const count=economy.owned.filter(o=>o.id===card.id).length;const el=document.createElement('div');el.style.cssText='background:#173629;border:1px solid #d5b45b55;border-radius:13px;padding:13px';const tag=document.createElement('b');tag.style.cssText='color:#e8ca79;font-size:11px';tag.textContent='TRANSFER LIST · '+card.type.toUpperCase();const name=document.createElement('h3');name.style.margin='7px 0';name.textContent=card.name;const info=document.createElement('div');info.style.cssText='font-size:12px;color:#d3e1d7';info.textContent=card.country+' · '+card.role+' · OVR '+card.rating+' · Owned copies: '+count;const price=document.createElement('p');price.style.cssText='color:#f2d58b;font-size:12px';price.textContent=card.price+' '+(card.type==='Iconic'?'Coins':'Game Points')+' per signing';const btn=document.createElement('button');btn.style.width='100%';btn.textContent=count?'SIGN DUPLICATE':'SIGN PLAYER';btn.addEventListener('click',()=>count?buyDuplicateCard(card.id):buyCard(card.id));el.append(tag,name,info,price,btn);host.append(el)})
 }
 const skillAbilityCatalog=[
  {id:'calm_finisher',name:'CALM FINISHER',roles:['Batter','All-rounder','Wicketkeeper'],rarity:1,level:3,desc:'চাপের মুহূর্তে batting timing window +4%।',effect:'timingWindow',value:.04},
@@ -781,6 +779,17 @@ function renderTournamentFeatureBox(host){
 }
 function buyCard(id){const card=cardCatalog.find(c=>c.id===id);if(!card||economy.owned.some(o=>o.id===id))return;const cost=card.price,field=card.type==='Iconic'?'coins':'points';if(economy[field]<cost){$('storeMessage').textContent='পর্যাপ্ত '+(field==='coins'?'Coins':'Game Points')+' নেই। ম্যাচ খেলে আরও অর্জন করুন।';return}economy[field]-=cost;economy.owned.push({id,level:1});saveEconomy();$('storeMessage').textContent=card.name+' card collection-এ যোগ হয়েছে!';renderStore()}
 
+function buyDuplicateCard(id){
+ const card=cardCatalog.find(c=>c.id===id);if(!card)return;
+ const copies=economy.owned.filter(o=>o.id===id).length;if(copies<1){buyCard(id);return}
+ const field=card.type==='Iconic'?'coins':'points',cost=Number(card.price)||0;
+ if(economy[field]<cost){$('storeMessage').textContent='পর্যাপ্ত '+(field==='coins'?'Coins':'Game Points')+' নেই।';return}
+ if(!confirm(card.name+'-এর আরেকটি '+card.type+' card '+cost+' '+(field==='coins?'Coins':'Game Points')+' দিয়ে সাইন করবেন?'))return;
+ economy[field]-=cost;
+ const instanceId='pc_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);
+ economy.owned.push({id,level:1,trainingLevel:1,trainingPoints:0,gameplaySkills:[],instanceId,source:'transfer-market-duplicate',acquiredAt:new Date().toISOString()});
+ saveEconomy();$('storeMessage').textContent=card.name+'-এর duplicate card Collection-এ যোগ হয়েছে। Owned copies: '+(copies+1);renderStore();
+}
 function addCardToTeam(id){
  const card=cardCatalog.find(c=>c.id===id),owned=economy.owned.find(o=>o.id===id);if(!card||!owned)return;
  const team=$('teamSelect').value||'Bangladesh';let saved=null;try{saved=JSON.parse(localStorage.getItem('wc_squad_'+team)||'null')}catch(e){}
