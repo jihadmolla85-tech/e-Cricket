@@ -129,4 +129,17 @@ Add **CLUBS** to the main menu. The Club area should contain:
 
 ## 10. Current implementation status
 
-This document records the approved feature requirement and design direction. It does **not** mean the Club system is already implemented. The existing Android project and current prototype must be extended in later commits; online clubs and tournaments require backend services and server-authoritative match handling.
+### Phase A — local prototype implemented
+- Club Arena entry point, active Career-profile eligibility gate, create/join flows, one-club-per-Career restriction and local member roster.
+- Invite-code joining, a 20-member local prototype capacity, Owner/Officer/Member role display and basic owner moderation controls.
+- Club Championship registration preview requires at least **15 members**. A registered club that later drops below 15 is marked ineligible until its roster reaches the threshold again.
+- Bilateral challenge preview supports a single match or 3-/5-match series. The receiving club's Owner or Officer can accept or decline.
+- Club data and challenges are stored locally on the device using browser localStorage keys; they are not shared between accounts or devices.
+
+### Important limitations
+- Accepted challenges currently record an accepted status only. They do not yet create playable fixtures, match lobbies, a series scorecard, or verified match results.
+- Tournament registration is a local preview; no online fixtures, standings, bracket progression, rankings or rewards are live.
+- Local role checks are prototype UI logic, not secure authorization. Production permissions, membership, Career-profile validation and results must be enforced by a backend.
+- Online cross-device club play requires account identity, backend persistence, matchmaking and server-authoritative match services.
+
+The current implementation is therefore a **local Phase A prototype**, not a completed online Club platform.
