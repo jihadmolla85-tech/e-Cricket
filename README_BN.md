@@ -1470,3 +1470,31 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - Ranking list-এর eligible player pool এবং signing result server-side যাচাই করতে হবে; client-side পরিবর্তন করে rank বা signing outcome জাল করা যাবে না।
 - Official ICC ranking data ব্যবহারের জন্য নির্ভরযোগ্য data source, update automation এবং প্রয়োজনীয় licensing/terms review করতে হবে।
 - এটি অনুমোদিত design requirement; বর্তমান prototype-এ ৯টি live ICC Ranking Signing Box, monthly ranking feed, draw/signing engine বা server validation বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না।
+
+
+## Player of the Month Pack — Monthly Premium Coin Pack (2026-12-31)
+
+### ১. Pack-এর মূল বিষয়
+- e Cricket-এ প্রতি মাসে একটি **Player of the Month (POTM) Pack** থাকবে।
+- প্রতিটি মাসের Pack-এ ওই মাসের নির্বাচিত **Player of the Month** Player Card নিশ্চিতভাবে অন্তর্ভুক্ত থাকবে।
+- POTM Player-এর পাশাপাশি Pack-এ আরও কিছু অতিরিক্ত Player Card এবং in-game items থাকবে।
+- Pack-টি নির্দিষ্ট পরিমাণ **Coins** দিয়ে কিনতে হবে; এটি GP দিয়ে কেনার Pack নয়।
+- Pack-এর মূল্য কেনার আগে স্পষ্টভাবে দেখাতে হবে এবং purchase confirmation নিতে হবে।
+
+### ২. মাসিক কনটেন্ট ও স্বচ্ছতা
+- প্রতি মাসে POTM player এবং অতিরিক্ত player/item-এর তালিকা নতুন করে নির্ধারণ ও প্রকাশ করতে হবে।
+- Pack preview-তে নিশ্চিত POTM Player, অতিরিক্ত Player Card, item-এর নাম/ধরন, মোট পরিমাণ এবং কোনগুলো guaranteed—তা পরিষ্কারভাবে দেখাতে হবে।
+- POTM Player-এর card edition, role, format, OVR/skills এবং item-এর ব্যবহার/মেয়াদ থাকলে তা কেনার আগেই দেখাতে হবে।
+- Pack কেনার পর নিশ্চিত POTM Player এবং ঘোষিত guaranteed contents inventory-তে যোগ হবে; purchase history সংরক্ষণ করতে হবে।
+- একই মাসে Pack একাধিকবার কেনা যাবে কি না, repeat purchase করলে duplicate POTM বা duplicate item-এর পরিবর্তে কী compensation হবে—এগুলো economy rules-এ নির্ধারণ করতে হবে।
+
+### ৩. মূল্য ও Fairness Rules
+- প্রতিটি মাসের Pack-এর Coin price নির্দিষ্ট থাকবে এবং purchase screen-এ স্পষ্টভাবে প্রদর্শিত হবে।
+- Pack-এর সুনির্দিষ্ট Coin price, অতিরিক্ত Player Card-এর সংখ্যা/নির্বাচন পদ্ধতি, item-এর ধরন/সংখ্যা, duplicate compensation এবং purchase limit এখনো নির্ধারিত নয়; implementation-এর আগে এগুলো অনুমোদন করতে হবে।
+- কোনো random contents থাকলে purchase-এর আগে সম্ভাবনা/odds প্রকাশ করতে হবে; নিশ্চিত POTM Player-কে random reward হিসেবে দেখানো যাবে না।
+- Pack-এর contents বা মূল্য মাসের মধ্যে পরিবর্তন হলে version ও effective date সংরক্ষণ করতে হবে; আগের purchase-এর receipt/history অপরিবর্তিত থাকবে।
+
+### ৪. Data Integrity ও Implementation Status
+- POTM নির্বাচন যাচাইকৃত performance data এবং অনুমোদিত Player of the Month selection rules অনুযায়ী হবে; নির্বাচন প্রক্রিয়া ও মাস/season reference সংরক্ষণ করতে হবে।
+- Online purchase, Coin deduction, item delivery এবং duplicate handling server-side validate করতে হবে; একই purchase request পুনরায় পাঠালে double charge বা duplicate grant ঠেকাতে হবে।
+- এটি অনুমোদিত design requirement; বর্তমান prototype-এ POTM Pack store, monthly content rotation, Coin purchase flow বা inventory delivery বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না।
