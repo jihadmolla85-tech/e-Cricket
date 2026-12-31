@@ -1385,3 +1385,47 @@
 ### ৪. Implementation Status
 - এটি অনুমোদিত design requirement; বর্তমান prototype-এ Training Card inventory, Skill Training Card inventory, training-level progression এবং সীমিত skill unlock system সম্পূর্ণ বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না।
 - পরবর্তী implementation-এ বিদ্যমান Player Card collection, Training Centre, player rating caps, career/team save compatibility এবং GP/Coins economy অক্ষত রেখে এই progression layer যুক্ত করতে হবে।
+
+
+## Live Performance Impact System — Weekly Role-Based A–E Categories (2026-12-31)
+
+### ১. সাপ্তাহিক আপডেট নীতি
+- বাস্তব ক্রিকেটের সাম্প্রতিক জাতীয় ও আন্তর্জাতিক পারফরম্যান্সের ভিত্তিতে প্রতি সপ্তাহে একবার খেলোয়াড়দের Weekly Form Category পুনর্মূল্যায়ন হবে।
+- একই খেলোয়াড়ের জন্য সপ্তাহের মধ্যে বারবার category update হবে না; নির্ধারিত weekly review-তেই নতুন category কার্যকর হবে।
+- মূল্যায়নে প্রাসঙ্গিক স্বীকৃত ঘরোয়া/জাতীয় ও আন্তর্জাতিক প্রতিযোগিতার যাচাইকৃত পারফরম্যান্স বিবেচনা করা যেতে পারে; আন্তর্জাতিক ম্যাচের তথ্যকে প্রতিযোগিতার স্তর ও format অনুযায়ী যথাযথ context দিতে হবে।
+- Test, ODI ও T20 পারফরম্যান্স নিজ নিজ format-এর প্রেক্ষাপটে তুলনা করতে হবে; ভিন্ন format-এর raw statistic সরাসরি একত্র করে বিচার করা যাবে না।
+- পর্যাপ্ত সাম্প্রতিক ম্যাচ/ডেটা না থাকলে খেলোয়াড়কে জোর করে E দেওয়া যাবে না; **Insufficient Data** বা আগের category সাময়িকভাবে ধরে রাখার নিয়ম ব্যবহার করতে হবে।
+
+### ২. Role-Based মূল্যায়ন
+- **Batter:** runs, batting average, strike rate, boundary contribution, consistency এবং match impact।
+- **Bowler:** wickets, bowling average, economy rate, bowling strike rate এবং গুরুত্বপূর্ণ সময়ে wicket নেওয়ার প্রভাব। Format ও bowling role অনুযায়ী economy/strike rate বিচার করতে হবে।
+- **All-rounder:** batting ও bowling—দুই বিভাগের পারফরম্যান্স এবং সামগ্রিক match contribution; এক বিভাগে ভালো পারফরম্যান্স অন্য বিভাগের দুর্বলতা পুরোপুরি আড়াল করবে না।
+- **Wicketkeeper:** keeping contribution (catches, stumpings, missed chances/keeping errors), consistency এবং batting performance। সুযোগের সংখ্যা/ম্যাচ-প্রেক্ষাপট বিবেচনা করতে হবে।
+- খেলোয়াড়কে তার নির্ধারিত primary role অনুযায়ী মূল্যায়ন করতে হবে; role পরিবর্তন হলে পরবর্তী weekly review-তে নতুন role প্রযোজ্য হবে।
+
+### ৩. Weekly Category Scale
+- **A — Excellent:** অসাধারণ সাম্প্রতিক পারফরম্যান্স।
+- **B — Very Good:** খুব ভালো পারফরম্যান্স।
+- **C — Average:** গড়পড়তা/স্থিতিশীল পারফরম্যান্স।
+- **D — Below Average:** গড়ের নিচে পারফরম্যান্স।
+- **E — Poor:** দুর্বল সাম্প্রতিক পারফরম্যান্স।
+- একই role ও প্রাসঙ্গিক format-এর খেলোয়াড়দের তুলনাযোগ্য performance indicators দিয়ে category নির্ধারণ করতে হবে। Category নির্ধারণের threshold ও scoring weight data sample এবং balancing test-এর পর স্থির করতে হবে; শুধু ranking বা একটি ম্যাচের ফলের ভিত্তিতে category দেওয়া যাবে না।
+
+### ৪. Gameplay Form Modifier
+- প্রস্তাবিত প্রাথমিক modifier: **A +8, B +4, C 0, D −4, E −8**।
+- Modifier স্থায়ী Base OVR বা player-এর permanent skill পরিবর্তন করবে না; এটি কেবল সংশ্লিষ্ট সপ্তাহের temporary form effect।
+- Modifier role অনুযায়ী প্রাসঙ্গিক gameplay skill-এ প্রয়োগ হবে: Batter-এর batting execution, Bowler-এর bowling execution, All-rounder-এর batting ও bowling, Wicketkeeper-এর keeping এবং প্রাসঙ্গিক batting performance।
+- Modifier-এর প্রকৃত প্রভাব gameplay-এর নির্ধারিত সীমার মধ্যে clamp করতে হবে; এটি যেন player-এর base rating, card rarity, training progression বা match outcome-কে অতিক্রম করে অযৌক্তিক সুবিধা/অসুবিধা তৈরি না করে।
+- +8/ +4/0/−4/−8 হলো প্রাথমিক balancing proposal; playtesting-এর আগে চূড়ান্ত production multiplier হিসেবে গণ্য করা যাবে না।
+
+### ৫. Player Cards ও Weekly Feature Selection
+- Weekly A–E review-এর একই verified performance dataset থেকে **Players of the Week / Feature Player** নির্বাচন করা হবে।
+- Feature Player নির্বাচন role-aware হবে, যাতে Batter, Bowler, All-rounder ও Wicketkeeper-দের নিজ নিজ ভূমিকার সাফল্য ন্যায্যভাবে বিবেচিত হয়।
+- Weekly category এবং Feature Player edition আলাদা বিষয়: A category পাওয়া মানেই স্বয়ংক্রিয় Feature Card নয়; নির্বাচনে ওই সপ্তাহের standout performance, role balance ও eligibility rules প্রযোজ্য হবে।
+- বাস্তব খেলোয়াড়ের নাম, match statistics ও performance data ব্যবহারের আগে নির্ভরযোগ্য উৎসে যাচাই এবং প্রয়োজনীয় data/image/name licensing review করতে হবে।
+
+### ৬. Data Integrity ও Implementation Status
+- প্রতিটি weekly review-এর জন্য review week, data sources, format, role, evaluated statistics, assigned category এবং modifier version সংরক্ষণ করতে হবে; ভুল data সংশোধন হলে audit trail রাখতে হবে।
+- বাস্তব performance feed পাওয়া না গেলে বা যাচাই করা না গেলে fabricated update করা যাবে না; সর্বশেষ verified category বা Insufficient Data state দেখাতে হবে।
+- Online mode-এ weekly category ও performance feed server-authoritative হবে; client নিজে category বা modifier নির্ধারণ/পরিবর্তন করতে পারবে না।
+- এটি অনুমোদিত game design/specification; বর্তমান build-এ live cricket data feed, weekly scheduler, role-based scoring engine বা gameplay modifier সম্পূর্ণ বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না। Implementation-এর আগে verified data provider/source, update schedule/timezone, sample-size rules, thresholds, weights এবং modifier tuning নির্ধারণ করতে হবে।
