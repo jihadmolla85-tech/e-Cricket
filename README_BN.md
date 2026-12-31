@@ -1547,3 +1547,11 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - Signing reward Player Card Collection-এ যোগ হয় এবং local economy save-এর সঙ্গে সংরক্ষিত থাকে।
 - এটি কেবল device-local prototype: sample pool live tournament scorecard বা real-time performance feed থেকে তৈরি নয়; tournament schedule/detection, official match-data integration, published odds, Coin signing price/flow, server-side daily entitlement এবং online anti-abuse validation এখনো বাস্তবায়িত হয়নি।
 - Coin signing price ও odds অনুমোদিত না হওয়া পর্যন্ত অতিরিক্ত Coin Signing button disabled থাকবে; কোনো অনির্ধারিত মূল্য বা probability অনুমান করে বসানো হবে না।
+
+
+### ৭. Store Integration Progress — POTM Pack & ICC Ranking Boxes
+- Player Card Store-এ **POTM PACK** preview tab যুক্ত হয়েছে। এতে নিশ্চিত Player of the Month card, ওই মাসের অন্যান্য সেরা পারফর্মার (যোগ্য সতীর্থসহ) এবং bonus in-game items-এর কাঠামো দেখানো হয়।
+- POTM-এর verified monthly selection, actual contents, Coin price, purchase limit ও duplicate rules configure না হওয়া পর্যন্ত purchase button disabled; preview থেকে কোনো Coin কাটা হয় না।
+- **ICC RANKINGS** preview tab-এ Test, ODI ও T20I—প্রতিটি format-এর Batting, Bowling ও All-rounder মিলিয়ে ৯টি পৃথক box নির্বাচন করা যায়।
+- কোনো verified monthly ICC ranking snapshot সংযুক্ত না থাকায় নির্বাচিত box-এ স্পষ্ট data-unavailable status দেখানো হয়; player name বা rank বানিয়ে দেখানো হয় না এবং signing/Coin deduction চালু নয়।
+- এগুলো Store UI prototype; live ICC feed, POTM data pipeline, official data licensing, probability/cost configuration, inventory item delivery এবং server-authoritative purchase/signing এখনো বাকি।
