@@ -1555,3 +1555,10 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - **ICC RANKINGS** preview tab-এ Test, ODI ও T20I—প্রতিটি format-এর Batting, Bowling ও All-rounder মিলিয়ে ৯টি পৃথক box নির্বাচন করা যায়।
 - কোনো verified monthly ICC ranking snapshot সংযুক্ত না থাকায় নির্বাচিত box-এ স্পষ্ট data-unavailable status দেখানো হয়; player name বা rank বানিয়ে দেখানো হয় না এবং signing/Coin deduction চালু নয়।
 - এগুলো Store UI prototype; live ICC feed, POTM data pipeline, official data licensing, probability/cost configuration, inventory item delivery এবং server-authoritative purchase/signing এখনো বাকি।
+
+
+## UI fix — Quick navigation layout (2026-12-31)
+- CLUBS, SCORECARD, camera mode এবং replay controls-এর জন্য আলাদা responsive navigation class যোগ করা হয়েছে।
+- CLUBS ও SCORECARD-এর overlapping position ঠিক করা হয়েছে; প্রতিটি control এখন পৃথক vertical slot ব্যবহার করে।
+- 520px বা কম viewport height-এ compact spacing ও button sizing চালু হয়, যাতে landscape mobile screen-এ controls কম জায়গা নেয়।
+- এটি navigation layout fix; gameplay বা match-state logic পরিবর্তন করা হয়নি।
