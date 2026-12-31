@@ -1500,3 +1500,37 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - POTM নির্বাচন যাচাইকৃত performance data এবং অনুমোদিত Player of the Month selection rules অনুযায়ী হবে; নির্বাচন প্রক্রিয়া ও মাস/season reference সংরক্ষণ করতে হবে।
 - Online purchase, Coin deduction, item delivery এবং duplicate handling server-side validate করতে হবে; একই purchase request পুনরায় পাঠালে double charge বা duplicate grant ঠেকাতে হবে।
 - এটি অনুমোদিত design requirement; বর্তমান prototype-এ POTM Pack store, monthly content rotation, Coin purchase flow বা inventory delivery বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না।
+
+
+## Live Tournament Daily Feature Boxes — Match-Based Free & Coin Signings (2026-12-31)
+
+### ১. Tournament Event Box
+- ICC Cricket World Cup, ICC Men's/Women's T20 World Cup, Asia Cup এবং e Cricket-এ অনুমোদিত অন্যান্য বড় আন্তর্জাতিক টুর্নামেন্ট চলাকালে একটি limited-time **Live Tournament Feature Box** চালু হবে।
+- বক্সটি সংশ্লিষ্ট টুর্নামেন্টের নির্ধারিত ম্যাচের দিনের ভিত্তিতে প্রতিদিনের জন্য নতুন করে সাজানো হবে।
+- প্রতিদিনের বক্সে ওই দিনের ম্যাচে standout পারফরম্যান্স করা খেলোয়াড়দের Feature Player pool-এ অগ্রাধিকার দেওয়া হবে; প্রয়োজনে একই ম্যাচের অন্য উল্লেখযোগ্য পারফর্মারও থাকতে পারবেন।
+- কোনো নির্ধারিত দিনে ম্যাচ না থাকলে বা যাচাইযোগ্য standout performance না থাকলে অনুমান করে নতুন খেলোয়াড়/কার্ড যোগ করা যাবে না; সেক্ষেত্রে আগের ঘোষিত event schedule অনুযায়ী বক্সটি বিরতি নিতে পারে বা স্পষ্টভাবে চিহ্নিত fallback content দেখাতে পারে।
+
+### ২. Daily Free Signing
+- প্রতিটি সক্রিয় tournament event day-তে ব্যবহারকারী **একটি Free Signing** পাবেন।
+- Free Signing entitlement প্রতিদিন একবার করে দেওয়া হবে; নির্ধারিত reset time/timezone UI-তে দেখাতে হবে।
+- অব্যবহৃত Free Signing পরের দিনে জমা হবে কি না, event শেষ হওয়ার পর carry-over হবে কি না—এগুলো economy configuration-এ নির্ধারণ করতে হবে; default হিসেবে daily free signing জমা না হওয়া এবং event শেষে মেয়াদোত্তীর্ণ হওয়া প্রস্তাবিত।
+- Free Signing-এর সম্ভাব্য ফলাফল/eligible player pool এবং guaranteed বনাম random content পরিষ্কারভাবে দেখাতে হবে।
+
+### ৩. Additional Coin Signing
+- দৈনিক Free Signing ব্যবহারের পর একই দিনের Feature Box থেকে ব্যবহারকারী নির্দিষ্ট পরিমাণ **Coins** দিয়ে অতিরিক্ত Signing করতে পারবেন।
+- প্রতিটি অতিরিক্ত Signing-এর Coin cost কেনার আগে দেখাতে হবে এবং Coin deduction ও reward delivery নিশ্চিতভাবে একবারই সম্পন্ন হতে হবে।
+- অতিরিক্ত Coin Signing-এর সংখ্যা/দৈনিক সীমা, cost, probability/guarantee এবং duplicate compensation এখনো নির্ধারিত নয়; event শুরুর আগে এগুলো ঘোষণা করতে হবে।
+- Free Signing ও Coin Signing—দুটিরই ফলাফল, প্রাপ্ত Player Card এবং duplicate compensation purchase/signing history-তে সংরক্ষণ করতে হবে।
+
+### ৪. Match Data, Player Selection ও Fairness
+- Daily Feature Box-এর খেলোয়াড় নির্বাচন সংশ্লিষ্ট দিনের সম্পন্ন ম্যাচের verified scorecard ও performance data-র ভিত্তিতে হবে; শুধু জনপ্রিয়তা বা দলের নামের ভিত্তিতে নয়।
+- Batter, Bowler, All-rounder ও Wicketkeeper-এর ভূমিকা অনুযায়ী match impact বিচার করতে হবে, যাতে এক ধরনের খেলোয়াড়ই সবসময় সুবিধা না পান।
+- একই খেলোয়াড় একাধিক ম্যাচে ভালো করলে event rules অনুযায়ী পরবর্তী দিনের pool-এ আবার আসতে পারবেন; একই দিনে duplicate card পাওয়া গেলে আগে থেকে ঘোষিত duplicate compensation প্রযোজ্য হবে।
+- ম্যাচ শেষ হওয়ার আগে ফলাফল/পারফরম্যান্স নিশ্চিত নয়; তাই pre-match box-এ সম্ভাব্য featured pool থাকলে সেটিকে provisional হিসেবে চিহ্নিত করতে হবে। ম্যাচ-পরবর্তী box-এ verified performance অনুযায়ী update দেখাতে হবে।
+- প্রতিটি daily box-এ tournament name, match/date, data update time, eligible player pool, signing cost এবং probability/guarantee details দেখাতে হবে।
+
+### ৫. Event Lifecycle ও Implementation Status
+- Tournament শুরু/শেষের তারিখ, ম্যাচের সময়সূচি, daily reset, box availability এবং event expiry server-side configuration থেকে পরিচালিত হবে।
+- ম্যাচের scorecard ও player performance data যাচাই না করা গেলে fabricated feature selection করা যাবে না; সর্বশেষ verified event data বা স্পষ্ট unavailable state দেখাতে হবে।
+- Online mode-এ daily free entitlement, Coin balance, signing result এবং inventory delivery server-authoritative ও duplicate-request-safe হতে হবে। Offline mode-এ একই entitlement বারবার দাবি করা ঠেকাতে secure sync rules প্রয়োজন।
+- এটি অনুমোদিত design requirement; বর্তমান prototype-এ live tournament detection, daily match feed, rotating Feature Box, daily free signing entitlement বা Coin signing flow বাস্তবায়িত হয়েছে—এমন দাবি করা হচ্ছে না।
