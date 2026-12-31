@@ -100,7 +100,7 @@ button:disabled{opacity:.45}
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><div style="color:#b8ffcf;font-weight:900;letter-spacing:1px">e CRICKET</div><h2 style="margin:5px 0">Player Card Store</h2></div><button id="closeStore">CLOSE</button></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><div class="panel">🪙 Coins: <b id="coinBalance">100</b></div><div class="panel">⭐ Game Points: <b id="pointBalance">500</b></div><div class="panel">🃏 Collection: <b id="ownedCount">0</b></div></div>
   <p style="font-size:12px;color:#c8d9ce">Current ও Legendary কার্ড Game Points দিয়ে কিনুন। Iconic কার্ড নির্দিষ্ট ম্যাচের স্মরণীয় পারফরম্যান্স-ভিত্তিক এবং Coins দিয়ে কিনতে হবে। কার্ডের Upgrade Level সীমাবদ্ধ। OVR ও skill rating গেমের নিজস্ব balancing rating, official player statistics নয়।</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button class="storeTab" data-tab="Current">CURRENT</button><button class="storeTab" data-tab="Legendary">LEGENDARY</button><button class="storeTab" data-tab="Iconic">ICONIC</button><button class="storeTab" data-tab="Collection">MY COLLECTION</button><button class="storeTab" data-tab="Market">TRANSFER MARKET</button><button class="storeTab" data-tab="Training">TRAINING</button></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button class="storeTab" data-tab="Current">CURRENT</button><button class="storeTab" data-tab="Legendary">LEGENDARY</button><button class="storeTab" data-tab="Iconic">ICONIC</button><button class="storeTab" data-tab="Tournament">LIVE TOURNAMENT</button><button class="storeTab" data-tab="Collection">MY COLLECTION</button><button class="storeTab" data-tab="Market">TRANSFER MARKET</button><button class="storeTab" data-tab="Training">TRAINING</button></div>
   <div id="storeCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"></div><p id="storeMessage" style="color:#b8ffcf;font-size:12px"></p>
  </div>
 </div>
@@ -613,7 +613,7 @@ const cardCatalog=[
 function getEconomy(){let e;try{e=JSON.parse(localStorage.getItem('wc_economy')||'null')}catch(err){}if(!e||!Array.isArray(e.owned))e={coins:100,points:500,owned:[]};e.coins=Math.max(0,Number(e.coins)||0);e.points=Math.max(0,Number(e.points)||0);return e}
 let economy=getEconomy(),storeTab='Current';function saveEconomy(){localStorage.setItem('wc_economy',JSON.stringify(economy));updateWallet()}
 function updateWallet(){$('coinBalance').textContent=economy.coins;$('pointBalance').textContent=economy.points;$('ownedCount').textContent=economy.owned.length}
-function renderStore(){updateWallet();const host=$('storeCards');host.innerHTML='';if(storeTab==='Training'){renderTraining(host);return}if(storeTab==='Market'){renderMarket(host);return}const list=storeTab==='Collection'?economy.owned.map(o=>({...cardCatalog.find(c=>c.id===o.id),...o})).filter(c=>c.id):cardCatalog.filter(c=>c.type===storeTab);
+function renderStore(){updateWallet();const host=$('storeCards');host.innerHTML='';if(storeTab==='Tournament'){renderTournamentFeatureBox(host);return}if(storeTab==='Training'){renderTraining(host);return}if(storeTab==='Market'){renderMarket(host);return}const list=storeTab==='Collection'?economy.owned.map(o=>({...cardCatalog.find(c=>c.id===o.id),...o})).filter(c=>c.id):cardCatalog.filter(c=>c.type===storeTab);
  if(!list.length){host.textContent='এখনো কোনো কার্ড নেই। Store থেকে কার্ড সংগ্রহ করুন।';return}
  list.forEach(card=>{const owned=economy.owned.find(o=>o.id===card.id);const level=owned?.level||1;const el=document.createElement('div');el.style.cssText='background:#173629;border:1px solid #ffffff30;border-radius:13px;padding:13px';const rarity=document.createElement('div');rarity.style.cssText='font-size:10px;letter-spacing:1px;color:#b8ffcf;font-weight:900';rarity.textContent=card.type.toUpperCase()+' PLAYER CARD';const title=document.createElement('h3');title.style.cssText='margin:7px 0 3px';title.textContent=card.name;const role=document.createElement('div');role.style.cssText='font-size:12px;color:#c8d9ce';role.textContent=card.country+' · '+card.role+' · OVR '+card.rating+(owned?' · Level '+level+'/'+card.cap:'');const stats=document.createElement('div');stats.style.cssText='font-size:11px;color:#e0eee5;margin:9px 0';stats.textContent='BAT '+card.batting+' | BOWL '+card.bowling+' | FIELD '+card.fielding;el.append(rarity,title,role,stats);if(card.event){const event=document.createElement('p');event.style.cssText='font-size:11px;color:#f3d58c;line-height:1.4';event.textContent='MATCH MOMENT: '+card.event;el.append(event)}
  const action=document.createElement('button');action.style.width='100%';if(!owned){action.textContent=card.type==='Iconic'?'BUY · '+card.price+' COINS':'BUY · '+card.price+' POINTS';action.addEventListener('click',()=>buyCard(card.id))}else if(storeTab==='Collection'){action.textContent='ADD TO TEAM SQUAD';action.addEventListener('click',()=>addCardToTeam(card.id))}else{action.textContent=level>=card.cap?'MAX LEVEL':'UPGRADE · '+(card.type==='Iconic'?Math.ceil(90*level):Math.ceil(120*level))+(card.type==='Iconic'?' COINS':' POINTS');action.disabled=level>=card.cap;action.addEventListener('click',()=>upgradeCard(card.id))}el.append(action);host.append(el)
@@ -643,6 +643,34 @@ function renderTraining(host){
  wrap.append(heading,desc,player,drill,btn,note);host.append(wrap)
 }
 
+const TOURNAMENT_FEATURE_POOL=['c01','c02','c03','c04','c05','l01','l02','l03','i01','i02','i03'];
+const TOURNAMENT_FREE_SIGNING_KEY='ec_tournament_free_signing_v1';
+function localDayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function getTournamentSigningState(){try{const x=JSON.parse(localStorage.getItem(TOURNAMENT_FREE_SIGNING_KEY)||'{}');return x&&typeof x==='object'?x:{}}catch(e){return{}}}
+function renderTournamentFeatureBox(host){
+ const state=getTournamentSigningState(),today=localDayKey(),used=state.lastFreeDate===today;
+ const eligible=TOURNAMENT_FEATURE_POOL.map(id=>cardCatalog.find(c=>c.id===id)).filter(c=>c&&!economy.owned.some(o=>o.id===c.id));
+ const panel=document.createElement('div');panel.style.cssText='grid-column:1/-1;background:linear-gradient(135deg,#173629,#241c10);border:1px solid #d9b85c88;border-radius:14px;padding:14px';
+ const title=document.createElement('h3');title.style.cssText='margin:0 0 6px;color:#f2d58a';title.textContent='LIVE TOURNAMENT · DAILY FEATURE BOX';
+ const note=document.createElement('p');note.style.cssText='font-size:12px;color:#d7e8dc;line-height:1.5;margin:6px 0';note.textContent='Prototype preview: প্রতিদিন eligible pool থেকে Random একজন Player Card-এর Free Signing। এই sample pool live tournament scorecard বা real-time performance feed-এর সঙ্গে যুক্ত নয়।';
+ const date=document.createElement('div');date.style.cssText='font-size:11px;color:#b8ffcf;margin:8px 0';date.textContent='Local daily reset · '+today+' · '+(used?'আজকের Free Signing ব্যবহার করা হয়েছে':'আজকের Free Signing available');
+ const pool=document.createElement('div');pool.style.cssText='font-size:11px;color:#e7d7a8;margin:8px 0';pool.textContent='Sample eligible pool: '+TOURNAMENT_FEATURE_POOL.length+' player cards · Owned cards excluded from this prototype draw.';
+ const free=document.createElement('button');free.style.cssText='width:100%;margin:5px 0';free.textContent=used?'FREE SIGNING USED TODAY':'CLAIM DAILY FREE SIGNING';free.disabled=used||eligible.length===0;
+ free.addEventListener('click',()=>{
+  const latest=getTournamentSigningState(),day=localDayKey();
+  if(latest.lastFreeDate===day){$('storeMessage').textContent='আজকের Free Signing ইতোমধ্যে ব্যবহার করা হয়েছে।';renderStore();return}
+  const poolNow=TOURNAMENT_FEATURE_POOL.map(id=>cardCatalog.find(c=>c.id===id)).filter(c=>c&&!economy.owned.some(o=>o.id===c.id));
+  if(!poolNow.length){$('storeMessage').textContent='এই sample pool-এর সব Player Card আপনার Collection-এ আছে।';return}
+  const picked=poolNow[Math.floor(Math.random()*poolNow.length)];
+  economy.owned.push({id:picked.id,level:1,source:'tournament-daily-free',claimedDate:day});
+  saveEconomy();localStorage.setItem(TOURNAMENT_FREE_SIGNING_KEY,JSON.stringify({lastFreeDate:day,lastRewardId:picked.id}));
+  $('storeMessage').textContent='Random Free Signing: '+picked.name+' আপনার Collection-এ যোগ হয়েছে!';
+  renderStore();
+ });
+ const paid=document.createElement('button');paid.style.cssText='width:100%;margin:5px 0';paid.textContent='EXTRA COIN SIGNING · PRICE NOT SET';paid.disabled=true;
+ const foot=document.createElement('p');foot.style.cssText='font-size:10px;color:#c8d9ce;margin:8px 0 0';foot.textContent='Coin signing price, odds, tournament schedule and live data connection are not configured yet. Daily entitlement is stored on this device only; it is a prototype, not secure online entitlement.';
+ panel.append(title,note,date,pool,free,paid,foot);host.append(panel);
+}
 function buyCard(id){const card=cardCatalog.find(c=>c.id===id);if(!card||economy.owned.some(o=>o.id===id))return;const cost=card.price,field=card.type==='Iconic'?'coins':'points';if(economy[field]<cost){$('storeMessage').textContent='পর্যাপ্ত '+(field==='coins'?'Coins':'Game Points')+' নেই। ম্যাচ খেলে আরও অর্জন করুন।';return}economy[field]-=cost;economy.owned.push({id,level:1});saveEconomy();$('storeMessage').textContent=card.name+' card collection-এ যোগ হয়েছে!';renderStore()}
 
 function addCardToTeam(id){
