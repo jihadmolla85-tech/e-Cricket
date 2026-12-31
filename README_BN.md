@@ -1508,13 +1508,17 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - ICC Cricket World Cup, ICC Men's/Women's T20 World Cup, Asia Cup এবং e Cricket-এ অনুমোদিত অন্যান্য বড় আন্তর্জাতিক টুর্নামেন্ট চলাকালে একটি limited-time **Live Tournament Feature Box** চালু হবে।
 - বক্সটি সংশ্লিষ্ট টুর্নামেন্টের নির্ধারিত ম্যাচের দিনের ভিত্তিতে প্রতিদিনের জন্য নতুন করে সাজানো হবে।
 - প্রতিদিনের বক্সে ওই দিনের ম্যাচে standout পারফরম্যান্স করা খেলোয়াড়দের Feature Player pool-এ অগ্রাধিকার দেওয়া হবে; প্রয়োজনে একই ম্যাচের অন্য উল্লেখযোগ্য পারফর্মারও থাকতে পারবেন।
+- প্রতিদিনের **Free Signing-এ ওই দিনের Feature Box-এর eligible player pool থেকে Random একজন খেলোয়াড়** পাওয়া যাবে; নির্দিষ্ট কোনো খেলোয়াড় নিশ্চিত থাকবে না।
+- Random selection-এর সম্ভাবনা/odds signing-এর আগে প্রকাশ করতে হবে। প্রতিটি eligible player-এর chance দেখাতে হবে, অথবা tier-wise probability দেখালে কোন player কোন tier-এ আছে তা স্পষ্ট করতে হবে।
+- Free Signing ও Coin Signing-এর probability আলাদা হলে দুটির odds আলাদাভাবে দেখাতে হবে; user যেন signing-এর আগে ফলাফলের সম্ভাবনা বুঝতে পারেন।
+- Random selection server-side authoritative ও auditable হতে হবে; client result পরিবর্তন করতে পারবে না।
 - কোনো নির্ধারিত দিনে ম্যাচ না থাকলে বা যাচাইযোগ্য standout performance না থাকলে অনুমান করে নতুন খেলোয়াড়/কার্ড যোগ করা যাবে না; সেক্ষেত্রে আগের ঘোষিত event schedule অনুযায়ী বক্সটি বিরতি নিতে পারে বা স্পষ্টভাবে চিহ্নিত fallback content দেখাতে পারে।
 
 ### ২. Daily Free Signing
 - প্রতিটি সক্রিয় tournament event day-তে ব্যবহারকারী **একটি Free Signing** পাবেন।
 - Free Signing entitlement প্রতিদিন একবার করে দেওয়া হবে; নির্ধারিত reset time/timezone UI-তে দেখাতে হবে।
 - অব্যবহৃত Free Signing পরের দিনে জমা হবে কি না, event শেষ হওয়ার পর carry-over হবে কি না—এগুলো economy configuration-এ নির্ধারণ করতে হবে; default হিসেবে daily free signing জমা না হওয়া এবং event শেষে মেয়াদোত্তীর্ণ হওয়া প্রস্তাবিত।
-- Free Signing-এর সম্ভাব্য ফলাফল/eligible player pool এবং guaranteed বনাম random content পরিষ্কারভাবে দেখাতে হবে।
+- Free Signing-এর সম্ভাব্য ফলাফল/eligible player pool এবং Random selection-এর odds পরিষ্কারভাবে দেখাতে হবে; Free Signing-এ কোনো নির্দিষ্ট Player Card guaranteed নয়।
 
 ### ৩. Additional Coin Signing
 - দৈনিক Free Signing ব্যবহারের পর একই দিনের Feature Box থেকে ব্যবহারকারী নির্দিষ্ট পরিমাণ **Coins** দিয়ে অতিরিক্ত Signing করতে পারবেন।
