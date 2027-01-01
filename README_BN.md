@@ -1648,3 +1648,10 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - Category store থেকে upgrade করলে প্রথম owned copy-টি target হয়; Collection থেকে নির্দিষ্ট copy বেছে upgrade করা যায়।
 - Store Level upgrade এবং Training Level progression আলাদা রাখা হয়েছে; এই আপডেটে Training Points progression বা release/replacement reward চালু করা হয়নি।
 
+
+
+## Per-Instance Squad Linking (2027-01-01)
+- Collection থেকে **ADD TO TEAM SQUAD** করলে নির্বাচিত owned card-এর exact `instanceId` এখন squad player record-এ `cardInstanceId` হিসেবে সংরক্ষিত হয়।
+- একই Player-এর একাধিক owned copy থাকলে Collection action যে instance দেখাচ্ছে, সেই instance-এর Store Level-ই squad player-এর rating/skill baseline boost নির্ধারণ করে; প্রথম matching copy আর নীরবে ব্যবহৃত হয় না।
+- Squad-এ একই Player Card একবারই যোগ করা যায়—duplicate owned copy থাকলেও একই team-এ একই player একাধিকবার ঢোকানো হয় না।
+- এটি release/replacement-এর আগে card-to-squad ownership reference শনাক্ত করার ভিত্তি; release cleanup, squad re-sync এবং cross-device/server transaction এখনো বাস্তবায়িত হয়নি।
