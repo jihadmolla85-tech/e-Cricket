@@ -1641,3 +1641,10 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - Fixed the malformed JavaScript comparison in the duplicate-signing confirmation prompt that caused project validation to fail.
 - This is an identity/migration foundation only; per-instance upgrade/release/replacement UI and server-authoritative ownership remain future work.
 
+## Per-Instance Player Card Collection & Upgrade (2027-01-01)
+- Collection এখন প্রতিটি owned card instance আলাদা entry/card হিসেবে দেখায়; একই player-এর duplicate copies আর প্রথম matching card দিয়ে collapse হয় না।
+- প্রতিটি Collection entry-তে unique card instance ID, Store Level, Training Level ও Training Points দেখা যায়।
+- Collection-এর **UPGRADE THIS COPY** নির্দিষ্ট instance ID দিয়ে সঠিক কপিটিকেই upgrade করে; duplicate copies-এর মধ্যে ভুল কপি upgrade হওয়ার সমস্যা এড়ায়।
+- Category store থেকে upgrade করলে প্রথম owned copy-টি target হয়; Collection থেকে নির্দিষ্ট copy বেছে upgrade করা যায়।
+- Store Level upgrade এবং Training Level progression আলাদা রাখা হয়েছে; এই আপডেটে Training Points progression বা release/replacement reward চালু করা হয়নি।
+
