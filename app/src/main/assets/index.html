@@ -663,7 +663,7 @@ const skillAbilityCatalog=[
 const skillRarityRank={Current:1,Standard:1,Feature:2,Elite:2,Legendary:2,Iconic:3};
 function getPlayerSkillProfile(pl){
  const card=cardCatalog.find(c=>c.id===pl?.cardId),rarity=card?.type||pl?.rarity||'Standard';
- const rank=skillRarityRank[rarity]||1,level=Math.max(1,Number(pl?.trainingLevel)||Number(pl?.cardLevel)||1);
+ const rank=skillRarityRank[rarity]||1,level=Math.max(1,Number(pl?.trainingLevel)||1);
  const slots=rank>=3?(level>=8?3:level>=5?2:level>=3?1:0):rank>=2?(level>=5?2:level>=3?1:0):(level>=3?1:0);
  return {rarity,rank,level,slots};
 }
@@ -796,7 +796,7 @@ function addCardToTeam(id,instanceId){
  const players=saved?.players?.length>=25?normalizeSquad(saved.players,team):makeSquad(team);
  if(players.some(p=>p.cardId===id)){ $('storeMessage').textContent=card.name+' ইতিমধ্যে '+team+' squad-এ আছে।';return; }
  const level=owned.level||1,boost=Math.max(0,level-1),playerId=1000+cardCatalog.findIndex(c=>c.id===id);
- players.push({id:playerId,cardId:id,cardInstanceId:owned.instanceId,name:card.name,role:card.role,rating:Math.min(card.maxRating||100,card.rating+boost),baseRating:card.rating,maxRating:card.maxRating||100,fitness:100,batting:Math.min(card.maxRating||100,(card.batting||50)+boost),bowling:Math.min(card.maxRating||100,(card.bowling||50)+boost),fielding:Math.min(card.maxRating||100,(card.fielding||50)+boost),potential:100,selected:false,isCard:true,cardLevel:level});
+ players.push({id:playerId,cardId:id,cardInstanceId:owned.instanceId,trainingLevel:Math.max(1,Number(owned.trainingLevel)||1),gameplaySkills:Array.isArray(owned.gameplaySkills)?owned.gameplaySkills.slice():[],name:card.name,role:card.role,rating:Math.min(card.maxRating||100,card.rating+boost),baseRating:card.rating,maxRating:card.maxRating||100,fitness:100,batting:Math.min(card.maxRating||100,(card.batting||50)+boost),bowling:Math.min(card.maxRating||100,(card.bowling||50)+boost),fielding:Math.min(card.maxRating||100,(card.fielding||50)+boost),potential:100,selected:false,isCard:true,cardLevel:level});
  localStorage.setItem('wc_squad_'+team,JSON.stringify({manager:saved?.manager||'Team Manager',coach:saved?.coach||'Head Coach',captain:saved?.captain||1,viceCaptain:saved?.viceCaptain||2,players}));
  $('storeMessage').textContent=card.name+' '+team+' squad-এ যোগ হয়েছে। নির্বাচিত Collection instance-এর Store Level প্রয়োগ হয়েছে। Team Management-এ গিয়ে Playing XI নির্বাচন করুন।';renderStore();
 }

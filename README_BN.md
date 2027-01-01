@@ -1655,3 +1655,10 @@ e Cricket-এ প্রতি মাসের অফিসিয়াল ICC Playe
 - একই Player-এর একাধিক owned copy থাকলে Collection action যে instance দেখাচ্ছে, সেই instance-এর Store Level-ই squad player-এর rating/skill baseline boost নির্ধারণ করে; প্রথম matching copy আর নীরবে ব্যবহৃত হয় না।
 - Squad-এ একই Player Card একবারই যোগ করা যায়—duplicate owned copy থাকলেও একই team-এ একই player একাধিকবার ঢোকানো হয় না।
 - এটি release/replacement-এর আগে card-to-squad ownership reference শনাক্ত করার ভিত্তি; release cleanup, squad re-sync এবং cross-device/server transaction এখনো বাস্তবায়িত হয়নি।
+
+
+## Training Level & Skill Slot Separation (2027-01-01)
+- Player Card-এর Store Level এবং Training Level-এর প্রভাব আলাদা করা হয়েছে: gameplay skill slot eligibility এখন আর Store `cardLevel` থেকে fallback নিয়ে বাড়ে না।
+- Collection-এর নির্দিষ্ট owned card instance Squad-এ যোগ করার সময় তার Training Level ও unlocked gameplay skill list squad player record-এ কপি হয়; Store Level কেবল card rating/skill baseline boost-এর জন্য ব্যবহৃত হয়।
+- পুরোনো squad player record-এ Training Level অনুপস্থিত থাকলে skill eligibility নিরাপদভাবে Level 1 ধরে; Store upgrade-এর কারণে অনিচ্ছাকৃতভাবে skill slot unlock হবে না।
+- এটি local prototype consistency fix; card release/replacement-এর সময় owned instance ও squad skill state atomically sync করার পূর্ণ ব্যবস্থা এখনো বাকি।
